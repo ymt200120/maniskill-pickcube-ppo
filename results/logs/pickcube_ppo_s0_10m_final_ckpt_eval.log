@@ -1,0 +1,13 @@
+Running evaluation
+####
+args.num_iterations=200000 args.num_envs=1 args.num_eval_envs=1
+args.minibatch_size=1 args.batch_size=50 args.update_epochs=4
+####
+Epoch: 1, global_step=0
+Evaluating
+Evaluated 1000 steps resulting in 20 episodes
+eval_success_once_mean=1.0
+eval_return_mean=40.17344284057617
+eval_episode_len_mean=50.0
+eval_reward_mean=0.8034688830375671
+eval_success_at_end_mean=1.0
