@@ -23,19 +23,19 @@
 ### 实验 A：初始 checkpoint
 
 ```bash
-python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/ckpt_1.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_ckpt_1_eval.log
+python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/ckpt_1.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_ckpt_1_eval.log
 ```
 
 ### 实验 B：中期 checkpoint
 
 ```bash
-python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/ckpt_51.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_ckpt_51_eval.log
+python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/ckpt_51.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_ckpt_51_eval.log
 ```
 
 ### 实验 C：最终 checkpoint
 
 ```bash
-python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
+python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
 ```
 
 ## 实验结果

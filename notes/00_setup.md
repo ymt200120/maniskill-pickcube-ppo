@@ -19,7 +19,7 @@
 原始安装命令当时没有单独保存，因此这里不凭记忆补写。当前安装位置为：
 
 ```text
-/home/ymt200120/miniforge3/envs/maniskill/lib/python3.11/site-packages
+<conda_env>/lib/python3.11/site-packages
 ```
 
 验证命令：
@@ -59,7 +59,7 @@ python -c "import mani_skill; print(mani_skill.__version__)"
 
 ## 环境检查结果
 
-项目中的 `scripts/inspect_env.py` 使用 `render_mode="human"`，会打开可视化窗口。2026-07-26 另外进行了一次不打开窗口的等价单步检查，结果如下：
+项目中的 `scripts/inspect_env.py` 现在默认使用无头模式；需要可视化窗口时可传入 `--render-mode human`。2026-07-26 进行的无头单步检查，结果如下：
 
 ```text
 env_id: PickCube-v1

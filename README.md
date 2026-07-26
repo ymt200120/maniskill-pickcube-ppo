@@ -10,6 +10,53 @@
 理解任务 → 运行训练 → 保存 checkpoint → 独立评估 → 对比结果 → 分析视频
 ```
 
+## Key Results
+
+> **3 training seeds · 59/60 successful evaluation episodes · 98.33% ± 2.89% final success**
+
+- `success_at_end`：seed 0 / 1 / 2 分别为 100% / 100% / 95%；
+- 统一 evaluation seed 0，每个 checkpoint 独立评估 20 episodes；
+- [观看代表性 Demo（MP4）](results/videos/pickcube_ppo_seed0_demo.mp4)；
+- [查看完整技术报告](report/report.md)。
+
+## Quick Start
+
+下面的流程面向全新 clone。训练需要支持 CUDA 的 NVIDIA GPU；PyTorch 请先按[官方安装页](https://pytorch.org/get-started/locally/)选择与本机 CUDA 环境匹配的版本。
+
+```bash
+git clone https://github.com/ymt200120/maniskill-pickcube-ppo.git
+cd maniskill-pickcube-ppo
+
+conda create -n maniskill python=3.11 -y
+conda activate maniskill
+python -m pip install --upgrade pip
+# 此处先按 PyTorch 官网安装适合本机的 CUDA 版本
+
+git clone https://github.com/haosulab/ManiSkill.git source_code/ManiSkill
+git -C source_code/ManiSkill checkout 42b68244c1497cef889b04c4f4a78aa01c927f4e
+python -m pip install -e source_code/ManiSkill
+python -m pip install tensorboard
+
+export MANISKILL_REPO="$PWD/source_code/ManiSkill"
+python scripts/inspect_env.py --render-mode none
+```
+
+本实验使用的包版本为 ManiSkill 3.0.1。由于原实验源码来自不含 `.git` 历史的 `main` 快照，我额外比对了官方 PPO、PickCube 与 Panda 三个关键文件；它们与上述 commit 的文件一致，因此 Quick Start 固定到该 commit，而不是只依赖会随时间移动的 `main` 分支。
+
+最短 smoke training：
+
+```bash
+PPO_SCRIPT="$MANISKILL_REPO/examples/baselines/ppo/ppo.py"
+python -u "$PPO_SCRIPT" \
+  --env-id PickCube-v1 --num-envs 256 --num-steps 50 \
+  --update-epochs 4 --num-minibatches 8 --total-timesteps 256_000 \
+  --num-eval-envs 8 --num-eval-steps 50 --seed 0 \
+  --exp-name pickcube_smoke_s0 --no-capture-video
+```
+
+运行下文的 10M-step 命令即可复现完整训练设置。checkpoint 未放入 Git 历史，目前请先训练生成 `runs/<experiment>/final_ckpt.pt`；若后续发布 Release，将在本节补充下载链接。
+
+
 ## 环境
 
 - OS：Ubuntu 24.04.4 LTS
@@ -40,11 +87,11 @@ PPO 的 Actor、Critic、rollout、GAE、loss 与 optimizer 源码导读见 [`no
 ## 项目结构
 
 ```text
-maniskill-pickcube-summer/
+maniskill-pickcube-ppo/
   README.md
   notes/                       # 环境、任务、baseline 与实验分析
   scripts/                     # 环境检查、评估、轨迹诊断与多seed脚本
-  source_code/ManiSkill-main/  # 本地官方源码副本，公开仓库中忽略
+  source_code/ManiSkill/       # 固定 commit 的官方源码，公开仓库中忽略
   runs/                        # 本地checkpoint与TensorBoard，公开仓库中忽略
   results/
     logs/                      # 训练和独立评估日志
@@ -55,15 +102,34 @@ maniskill-pickcube-summer/
   report/report.md             # 技术报告
 ```
 
-## 训练命令
+## 训练与评估
 
-从项目根目录运行：
+从项目根目录运行完整 10M-step 训练：
 
 ```bash
-python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py --env-id PickCube-v1 --num-envs 1024 --num-steps 50 --update-epochs 8 --num-minibatches 32 --total-timesteps 10_000_000 --eval-freq 25 --num-eval-envs 8 --num-eval-steps 50 --seed 0 --exp-name pickcube_ppo_s0_10m --capture-video 2>&1 | tee results/logs/pickcube_ppo_s0_10m.log
+export MANISKILL_REPO="${MANISKILL_REPO:-$PWD/source_code/ManiSkill}"
+PPO_SCRIPT="$MANISKILL_REPO/examples/baselines/ppo/ppo.py"
+
+python -u "$PPO_SCRIPT" \
+  --env-id PickCube-v1 --num-envs 1024 --num-steps 50 \
+  --update-epochs 8 --num-minibatches 32 --total-timesteps 10_000_000 \
+  --eval-freq 25 --num-eval-envs 8 --num-eval-steps 50 \
+  --seed 0 --exp-name pickcube_ppo_s0_10m --capture-video \
+  2>&1 | tee results/logs/pickcube_ppo_s0_10m.log
 ```
 
-完整配置和评估命令见 [`notes/02_baseline.md`](notes/02_baseline.md)。 多训练 seed 的顺序复现脚本为 [`scripts/run_multiseed.sh`](scripts/run_multiseed.sh)，汇总脚本为 [`scripts/summarize_multiseed.py`](scripts/summarize_multiseed.py)。
+评估训练生成的最终 checkpoint：
+
+```bash
+python -u "$PPO_SCRIPT" \
+  --env-id PickCube-v1 --evaluate \
+  --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt \
+  --num-envs 1 --num-eval-envs 1 --num-eval-steps 1000 \
+  --seed 0 --no-capture-video \
+  2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
+```
+
+完整配置见 [`notes/02_baseline.md`](notes/02_baseline.md)。`scripts/run_multiseed.sh 0 1 2` 可指定任意 seed 列表；不传参数时默认运行 1、2，以保留原实验中 seed 0 已先完成的流程。汇总使用 [`scripts/summarize_multiseed.py`](scripts/summarize_multiseed.py)。
 
 ## 结果
 
@@ -112,12 +178,26 @@ python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py --env-id Pick
 3. 后期策略动作平稳、直接，基本没有明显抖动或多余动作；但8.96M步阶段仍出现1/8在末尾掉落，说明 `success_once` 和 `success_at_end` 有必要分别记录。
 4. 三个训练 seed 的最终 checkpoint 在统一评估中分别达到100%、100%和95%的 `success_at_end`，共成功59/60回合；结果支持“当前配置总体稳定”，但不能推广到视觉输入、真实机器人或其他任务。
 
+## Checkpoint
+
+Seed 0 最终 checkpoint 不直接写入 Git 历史，目前暂未公开下载。为便于以后核验，已记录本地文件信息：
+
+- 文件：`pickcube_ppo_seed0_final_ckpt.pt`
+- SHA256：`0bdcb62aec13dcd58f491fe6c015b7d6a88d7646c61628f99477bf7be7f4bb15`
+- 对应配置：9,984,000 actual timesteps、training seed 0、state observation、`pd_joint_delta_pos`
+
+如后续发布，可在上面的评估命令中把 `--checkpoint` 改为下载文件的实际路径。checkpoint 只包含 Actor/Critic 模型参数，不是可无损续训的完整训练现场。
+
 ## 当前局限
 
 - 当前仅完成3个训练 seed、每个20回合评估，统计规模仍然有限；
 - 使用的是数值 state observation，不是 RGB/RGB-D 视觉输入；
 - 任务仅为仿真中的 PickCube，没有验证真实机器人迁移；
 - 训练期间没有保存准确的峰值显存数据。
+
+## 许可证
+
+本仓库原创脚本与文档采用 [MIT License](LICENSE)。ManiSkill 源码、环境和资产不属于本仓库授权范围，分别遵循 [ManiSkill 官方仓库](https://github.com/haosulab/ManiSkill)所声明的许可证。
 
 ## 后续计划
 

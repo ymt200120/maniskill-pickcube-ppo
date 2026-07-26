@@ -446,6 +446,6 @@ Demo 来自7.68M步的 `ckpt_151` 阶段评估。该次8/8 episodes 成功，平
 
 1. ManiSkill 项目：<https://github.com/haosulab/ManiSkill>
 2. John Schulman et al., *Proximal Policy Optimization Algorithms*, 2017：<https://arxiv.org/abs/1707.06347>
-3. 本地 PPO 源码：`source_code/ManiSkill-main/examples/baselines/ppo/ppo.py`
-4. PickCube 任务与奖励源码：`source_code/ManiSkill-main/mani_skill/envs/tasks/tabletop/pick_cube.py`
-5. Panda 控制器源码：`source_code/ManiSkill-main/mani_skill/agents/robots/panda/panda.py`
+3. 本地 PPO 源码：`$MANISKILL_REPO/examples/baselines/ppo/ppo.py`
+4. PickCube 任务与奖励源码：`<MANISKILL_REPO>/mani_skill/envs/tasks/tabletop/pick_cube.py`
+5. Panda 控制器源码：`<MANISKILL_REPO>/mani_skill/agents/robots/panda/panda.py`

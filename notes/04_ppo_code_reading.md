@@ -1,7 +1,7 @@
 # PPO 源码思维导图与主动练习
 
-> 项目：ManiSkill `PickCube-v1` 官方 PPO baseline  
-> 对应源码：`source_code/ManiSkill-main/examples/baselines/ppo/ppo.py`  
+> 项目：ManiSkill `PickCube-v1` 官方 PPO baseline
+> 对应源码：`$MANISKILL_REPO/examples/baselines/ppo/ppo.py`
 > 学习目标：能解释、能定位、能做小型诊断；当前不要求脱离参考资料从零实现 PPO。
 
 ## 0. 这份文档应该怎么用

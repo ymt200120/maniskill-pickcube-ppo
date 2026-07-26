@@ -34,7 +34,7 @@
 命令从项目根目录运行：
 
 ```bash
-python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --num-envs 1024   --num-steps 50   --update-epochs 8   --num-minibatches 32   --total-timesteps 10_000_000   --eval-freq 25   --num-eval-envs 8   --num-eval-steps 50   --seed 0   --exp-name pickcube_ppo_s0_10m   --capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m.log
+python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --num-envs 1024   --num-steps 50   --update-epochs 8   --num-minibatches 32   --total-timesteps 10_000_000   --eval-freq 25   --num-eval-envs 8   --num-eval-steps 50   --seed 0   --exp-name pickcube_ppo_s0_10m   --capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m.log
 ```
 
 ## 训练结果
@@ -90,7 +90,7 @@ tensorboard --logdir runs/pickcube_ppo_s0_10m --port 6006
 评估命令：
 
 ```bash
-python -u source_code/ManiSkill-main/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
+python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
 ```
 
 | 指标 | 值 |

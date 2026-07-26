@@ -4,25 +4,40 @@
 目的是验证环境能正常 step，reward 和 info 在变化。
 """
 
+import argparse
+
 import gymnasium as gym
 import mani_skill.envs  # noqa: F401 — 注册 ManiSkill 环境
 
 
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--render-mode",
+        choices=["none", "human"],
+        default="none",
+        help="Use 'human' to open a viewer; default is headless.",
+    )
+    parser.add_argument("--max-steps", type=int, default=200)
+    parser.add_argument("--seed", type=int, default=1)
+    return parser.parse_args()
+
+
 def main():
+    args = parse_args()
     env = gym.make(
         "PickCube-v1",
         num_envs=1,
         obs_mode="state",
         control_mode="pd_joint_delta_pos",
-        render_mode="human",
+        render_mode=None if args.render_mode == "none" else "human",
     )
 
-    obs, info = env.reset(seed=1)
+    obs, info = env.reset(seed=args.seed)
     total_reward = 0.0
-    max_steps = 200
-
-    for step in range(max_steps):
-        env.render()
+    for step in range(args.max_steps):
+        if args.render_mode == "human":
+            env.render()
         action = env.action_space.sample()
         obs, reward, terminated, truncated, info = env.step(action)
         total_reward += float(reward)
@@ -31,7 +46,7 @@ def main():
             print(f"Episode ended at step {step + 1}")
             break
     else:
-        print(f"Episode reached max steps ({max_steps}) without termination.")
+        print(f"Episode reached max steps ({args.max_steps}) without termination.")
 
     print("steps:", step + 1)
     print("total_reward:", total_reward)

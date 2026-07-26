@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import importlib.util
+import os
 import sys
 from pathlib import Path
 
@@ -19,10 +20,11 @@ import torch
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-MANISKILL_REPO = PROJECT_ROOT / "source_code" / "ManiSkill-main"
-PPO_PATH = MANISKILL_REPO / "examples" / "baselines" / "ppo" / "ppo.py"
 DEFAULT_CHECKPOINT = PROJECT_ROOT / "runs" / "pickcube_ppo_s0_10m" / "final_ckpt.pt"
 DEFAULT_OUTPUT = PROJECT_ROOT / "results" / "traces" / "pickcube_final_seed0_episode.csv"
+DEFAULT_MANISKILL_REPO = Path(
+    os.environ.get("MANISKILL_REPO", PROJECT_ROOT / "source_code" / "ManiSkill")
+)
 
 
 def parse_args() -> argparse.Namespace:
@@ -31,6 +33,12 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--checkpoint", type=Path, default=DEFAULT_CHECKPOINT)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument(
+        "--mani-skill-repo",
+        type=Path,
+        default=DEFAULT_MANISKILL_REPO,
+        help="Root of the ManiSkill v3.0.1 source checkout.",
+    )
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--max-steps", type=int, default=50)
     parser.add_argument(
@@ -42,12 +50,16 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_official_agent_class():
-    if not PPO_PATH.exists():
-        raise SystemExit(f"Official PPO script not found: {PPO_PATH}")
-    spec = importlib.util.spec_from_file_location("maniskill_official_ppo", PPO_PATH)
+def load_official_agent_class(mani_skill_repo: Path):
+    ppo_path = mani_skill_repo / "examples" / "baselines" / "ppo" / "ppo.py"
+    if not ppo_path.exists():
+        raise SystemExit(
+            f"Official PPO script not found: {ppo_path}\n"
+            "Clone ManiSkill v3.0.1 there or pass --mani-skill-repo."
+        )
+    spec = importlib.util.spec_from_file_location("maniskill_official_ppo", ppo_path)
     if spec is None or spec.loader is None:
-        raise SystemExit(f"Cannot import official PPO script: {PPO_PATH}")
+        raise SystemExit(f"Cannot import official PPO script: {ppo_path}")
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
@@ -100,9 +112,10 @@ def info_flag(info: dict, key: str) -> float:
 def main() -> None:
     args = parse_args()
     device = select_device(args.device)
-    sys.path.insert(0, str(MANISKILL_REPO))
+    mani_skill_repo = args.mani_skill_repo.expanduser().resolve()
+    sys.path.insert(0, str(mani_skill_repo))
 
-    Agent, ManiSkillVectorEnv = load_official_agent_class()
+    Agent, ManiSkillVectorEnv = load_official_agent_class(mani_skill_repo)
 
     base_env = gym.make(
         "PickCube-v1",

@@ -4,16 +4,29 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_root"
 
-ppo_script="source_code/ManiSkill-main/examples/baselines/ppo/ppo.py"
+maniskill_repo="${MANISKILL_REPO:-$project_root/source_code/ManiSkill}"
+ppo_script="$maniskill_repo/examples/baselines/ppo/ppo.py"
 
 if [[ ! -f "$ppo_script" ]]; then
-  echo "Cannot find official PPO script: $ppo_script" >&2
+  echo "Cannot find the official ManiSkill PPO script: $ppo_script" >&2
+  echo "Clone ManiSkill v3.0.1 there or set MANISKILL_REPO to its root." >&2
   exit 1
 fi
 
 mkdir -p results/logs
 
-for training_seed in 1 2; do
+if (( $# > 0 )); then
+  training_seeds=("$@")
+else
+  # Preserve the original experiment workflow: seed 0 had already been trained.
+  training_seeds=(1 2)
+fi
+
+for training_seed in "${training_seeds[@]}"; do
+  if [[ ! "$training_seed" =~ ^[0-9]+$ ]]; then
+    echo "Training seeds must be non-negative integers: $training_seed" >&2
+    exit 2
+  fi
   experiment_name="pickcube_ppo_s${training_seed}_10m"
   training_log="results/logs/${experiment_name}.log"
   evaluation_log="results/logs/${experiment_name}_final_ckpt_eval.log"
@@ -64,4 +77,7 @@ done
 echo
 echo "All requested training seeds and evaluations completed."
 echo "Evaluation summaries:"
-grep -H "eval_.*_mean=" results/logs/pickcube_ppo_s{0,1,2}_10m_final_ckpt_eval.log
+for training_seed in "${training_seeds[@]}"; do
+  grep -H "eval_.*_mean=" \
+    "results/logs/pickcube_ppo_s${training_seed}_10m_final_ckpt_eval.log"
+done
