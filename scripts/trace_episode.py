@@ -22,9 +22,17 @@ import torch
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CHECKPOINT = PROJECT_ROOT / "runs" / "pickcube_ppo_s0_10m" / "final_ckpt.pt"
 DEFAULT_OUTPUT = PROJECT_ROOT / "results" / "traces" / "pickcube_final_seed0_episode.csv"
-DEFAULT_MANISKILL_REPO = Path(
-    os.environ.get("MANISKILL_REPO", PROJECT_ROOT / "source_code" / "ManiSkill")
-)
+
+def default_maniskill_repo() -> Path:
+    configured = os.environ.get("MANISKILL_REPO")
+    if configured:
+        return Path(configured)
+    canonical = PROJECT_ROOT / "source_code" / "ManiSkill"
+    legacy = PROJECT_ROOT / "source_code" / "ManiSkill-main"
+    return canonical if canonical.exists() or not legacy.exists() else legacy
+
+
+DEFAULT_MANISKILL_REPO = default_maniskill_repo()
 
 
 def parse_args() -> argparse.Namespace:

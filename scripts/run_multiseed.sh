@@ -4,7 +4,14 @@ set -euo pipefail
 project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$project_root"
 
-maniskill_repo="${MANISKILL_REPO:-$project_root/source_code/ManiSkill}"
+if [[ -n "${MANISKILL_REPO:-}" ]]; then
+  maniskill_repo="$MANISKILL_REPO"
+elif [[ -d "$project_root/source_code/ManiSkill" ]]; then
+  maniskill_repo="$project_root/source_code/ManiSkill"
+else
+  # Backward compatibility with the original local archive directory.
+  maniskill_repo="$project_root/source_code/ManiSkill-main"
+fi
 ppo_script="$maniskill_repo/examples/baselines/ppo/ppo.py"
 
 if [[ ! -f "$ppo_script" ]]; then
