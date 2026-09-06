@@ -1,9 +1,9 @@
 # Experiment C：PickCube RGB-D + state formal run
 
-## 冻结设计（相对 Experiment B 的唯一变量：+ Depth）
+## 冻结设计（相对 Experiment B 的近似单变量对照：+ Depth）
 
 - 任务 `PickCube-v1`；`reward_mode=normalized_dense`；`control_mode=pd_joint_delta_pos`；
-  `sim_backend=physx_cuda`；PPO 协议与 Experiment B 完全一致（lr 3e-4、Adam eps 1e-5、
+  `sim_backend=physx_cuda`；名义 PPO 配置与 Experiment B 对齐（lr 3e-4、Adam eps 1e-5、
   gamma 0.8、GAE λ 0.9、clip 0.2、`clip_vloss=False`、`norm_adv=True`、`target_kl=0.1`、
   `update_epochs=8`、`anneal_lr=False`、`finite_horizon_gae=False`、reward scale 1.0）。
 - 观测：`base_camera` 的 `rgb`（128×128×3，uint8，NHWC）+ `depth`（128×128×1，int16，
@@ -64,7 +64,27 @@ C 的 2.89 pp（return 的 sample std 从 0.988 降至 0.325）；explained vari
 
 TensorBoard 审计：全流有限、无 NaN/Inf、步数严格连续（195 update 点 + 8 eval 点/seed）；
 WARNING：seed 1 approx_kl 峰值 19.24（B seed 1 曾为 8.04），seed 2 峰值 2.35，seed 0 峰值
-0.72；`target_kl=0.1` early-stop 机制按设计工作。按冻结计划未因此调整 PPO。
+0.72。以下 post-hoc caveat 限定了这些日志的解释范围。
+
+## Post-hoc implementation caveat: target-KL ordering
+
+B/C 的名义 `target_kl=0.1` 相同，但 frozen implementation 的 early-stop 执行顺序不同：
+
+1. B 在 minibatch forward/loss 计算中得到 `approx_kl`。
+2. B 随后先比较 `approx_kl > target_kl`。
+3. B 若超阈值会在该比较处 `break`。
+4. 因而 B 的该 minibatch 不会执行 `backward()`。
+5. 也不会执行 `optimizer.step()`。
+6. C 同样先从 minibatch forward 得到 `approx_kl`。
+7. C 随后执行 `backward()` 和 `optimizer.step()`。
+8. C 才在该 step 后计算/检查 `target_kl_exceeded` 并决定是否 break；记录的
+   `approx_kl` 仍是该 C optimizer step 之前的 forward 指标。
+
+这是已知的实现层面 confound，不是 bug 判定。由于记录的 C `approx_kl` 是该
+optimizer step 前的 forward 指标，不能简单声称额外 step “造成”了已记录的 spike；
+也没有证据证明该顺序造成 C 的低 success 或 B/C 的性能差距。Experiment C 已完成
+formal training、evaluation 与 technical acceptance；本轮只记录实现事实，不修改作为
+正式实验 provenance 一部分的 frozen training script，也不回头调整正式 C。
 
 测试验收：最终全量 Experiment C 专项测试 `25 passed, 0 failed, 0 skipped`
 （含 observation/model/protocol/runner/resume/artifacts/tensorboard）。

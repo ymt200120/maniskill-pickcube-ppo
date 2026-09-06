@@ -3,8 +3,8 @@
 Reproducible ManiSkill PickCube PPO study comparing privileged state, RGB +
 proprioception, and RGB-D + proprioception across three training seeds.
 
-The repository keeps three experiments under one task and one frozen 10M-step
-PPO protocol:
+The repository keeps three experiments under one task and one nominal 10M-step
+PPO configuration:
 
 | Experiment | Policy input | Final `success_at_end` by training seed | Mean ± sample SD | Mean return |
 |---|---|---:|---:|---:|
@@ -119,7 +119,9 @@ NatureCNN.
 The A-to-B change is not a one-variable causal ablation: observation content,
 network architecture, and input modality all change. B-to-C is the closer RGB
 versus RGB-D contrast, but the only supported claim is what happened under the
-frozen 10M-step protocol. Details and open questions are in
+frozen 10M-step protocol. **Implementation caveat:** B and C share the same
+nominal PPO hyperparameters and training budget, but a post-hoc audit found a
+target-KL early-stop ordering difference in their frozen implementations; see
 [`notes/08_abc_comparison.md`](notes/08_abc_comparison.md).
 
 ## Existing experiment documentation

@@ -43,7 +43,7 @@ ranking, statistical significance, or real-robot performance.
 2. What happens when the policy receives RGB plus proprioception/task state
    while the simulator object/contact and relative-geometry fields are
    removed?
-3. Under the same frozen 10M-step protocol, does adding aligned depth to B
+3. Under the aligned nominal 10M-step settings, does adding aligned depth to B
    produce an observable improvement in final success?
 4. Which interpretation boundaries must remain explicit when comparing A, B,
    and C?
@@ -87,6 +87,14 @@ Other frozen details include normalized advantages, Adam, value coefficient
 0.5, entropy coefficient 0, maximum gradient norm 0.5, and no learning-rate
 annealing. The experiment-specific runners and manifests are the executable
 source of truth for the full contract.
+
+The `target_kl=0.1` entry is nominally shared, but the B/C early-stop ordering
+is not identical. B computes `approx_kl` from the minibatch forward pass and
+checks it before `backward()` and `optimizer.step()`; C computes the same
+pre-step metric, then performs `backward()` and `optimizer.step()`, and only
+afterward computes/checks `target_kl_exceeded`. The logged C `approx_kl` is
+therefore not a post-step measurement. This is a known implementation confound
+for interpreting the B→C comparison.
 
 ## Observation Design
 
@@ -233,13 +241,16 @@ once: the observation contract, input modality, encoder architecture, and
 actor/critic parameterization. It is therefore not a single-variable causal
 comparison.
 
-B→C is the closer contrast because C adds only the frozen depth channel to B's
-RGB + state contract and keeps the nominal PPO schedule, feature widths,
-seeds, and evaluation procedure aligned. Even here, the first convolution
-receives four instead of three channels (and therefore has a slightly different
-parameter count), while depth has its own normalization; the supported
-statement is limited to the observed final-checkpoint outcome under the frozen
-protocol.
+B→C is the closer contrast because depth is the intended primary observation
+change from B's RGB + state contract, while nominal PPO settings, feature
+widths, seeds, and evaluation procedure are aligned. Even here, the first
+convolution receives four instead of three channels (and therefore has a
+slightly different parameter count), while depth has its own normalization;
+the supported statement is limited to the observed final-checkpoint outcome
+under the frozen protocol. The target-KL early-stop ordering noted above is
+another known confound: it does not establish that the ordering caused the
+recorded KL spikes or the B/C performance gap. Thus B→C remains descriptive,
+not a perfect depth-only control.
 
 The result does not support a claim about broader stability, significance,
 sample efficiency, or generalization. Three seeds and 20 episodes per seed are
@@ -255,6 +266,10 @@ completion, evaluation count, and summaries passed their acceptance checks.
   calibration, occlusion, or sim-to-real transfer.
 - A→B is confounded by observation and architecture changes; no strict causal
   effect is assigned to “vision” from that contrast.
+- B/C share nominal `target_kl=0.1` but differ in target-KL early-stop ordering;
+  the logged C `approx_kl` is measured before its optimizer step. No causal
+  claim is made that this ordering caused the KL spikes or the B/C performance
+  gap.
 - B and C use one frozen 10M-step budget. A different budget, camera, depth
   encoding, augmentation, or visual backbone could change the outcome.
 - Three training seeds and 20 final episodes per seed do not justify broad

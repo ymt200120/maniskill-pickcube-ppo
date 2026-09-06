@@ -47,14 +47,24 @@ The A result (final `success_at_end` 100% / 100% / 95%) and B result (15% /
 “vision” as a single causal variable, and they should not be read as a direct
 real-robot transfer estimate.
 
-## B → C: closest RGB/RGB-D contrast
+## B → C: closest-to-single-variable RGB/RGB-D contrast
 
-C keeps B's 28D state, camera resolution, PPO schedule, feature widths, seeds,
-training length, evaluation seed, and 20-episode final evaluation. The main
-intended contrast is therefore three RGB channels versus RGB plus one aligned
-depth channel. The added input channel changes the first convolution's parameter
-count slightly. C's depth is raw `int16` millimetres in the observation contract;
-only the network applies `/1024.0`.
+C keeps B's 28D state, camera resolution, nominal PPO hyperparameters and
+training budget, feature widths, seeds, evaluation seed, and 20-episode final
+evaluation. Depth is the intended primary observation change: three RGB channels
+versus RGB plus one aligned depth channel. The added input channel changes the
+first convolution's parameter count slightly. C's depth is raw `int16`
+millimetres in the observation contract; only the network applies `/1024.0`.
+The nominal PPO settings are aligned, but the target-KL early-stop ordering is
+a known implementation confound: B computes
+`approx_kl` from the minibatch forward pass and checks it before `backward()` and
+`optimizer.step()`, whereas C computes the same pre-step metric, then runs
+`backward()` and `optimizer.step()`, and only afterward computes/checks
+`target_kl_exceeded`. Thus `target_kl=0.1` does not imply identical update
+behavior, and the recorded C metric is not a post-step measurement.
+
+This is the intended primary depth comparison, but it remains descriptive rather
+than a perfect depth-only control.
 
 The final results are:
 
@@ -75,8 +85,10 @@ part of the tested implementation.
 
 - A is a privileged-state baseline, not a vision baseline.
 - A→B is not a one-variable ablation; no strict causal attribution is made.
-- B→C is the closer modality comparison, but it still describes one frozen
-  implementation and budget.
+- B→C is the closest-to-single-variable modality comparison, but it still
+  describes one frozen implementation and budget, including the known target-KL
+  early-stop ordering confound. The ordering does not establish a cause for the
+  observed KL spikes or the B/C performance gap.
 - Three seeds and 20 episodes per seed are insufficient for broad statistical
   or stability claims. No significance test is reported.
 - `success_once` can exceed `success_at_end` because temporary placement does
