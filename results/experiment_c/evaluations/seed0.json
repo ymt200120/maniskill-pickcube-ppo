@@ -1,0 +1,212 @@
+{
+  "checkpoint": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m/final_ckpt.pt",
+  "completed_episodes": 20,
+  "config": {
+    "capture_video": false,
+    "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+    "control_mode": "pd_joint_delta_pos",
+    "env_id": "PickCube-v1",
+    "evaluation_seed": 0,
+    "num_eval_envs": 1,
+    "obs_mode": "rgb+depth",
+    "observation": {
+      "depth": {
+        "camera": "base_camera",
+        "dtype": "int16",
+        "layout": "NHWC",
+        "shape": [
+          128,
+          128,
+          1
+        ]
+      },
+      "keys": [
+        "rgb",
+        "depth",
+        "state"
+      ],
+      "rgb": {
+        "camera": "base_camera",
+        "dtype": "uint8",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "state": {
+        "dim": 28,
+        "dtype": "float32",
+        "fields": [
+          {
+            "dim": 9,
+            "name": "qpos"
+          },
+          {
+            "dim": 9,
+            "name": "qvel"
+          },
+          {
+            "dim": 7,
+            "name": "tcp_pose"
+          },
+          {
+            "dim": 3,
+            "name": "goal_pos"
+          }
+        ],
+        "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+      }
+    },
+    "partial_reset": false,
+    "reconfiguration_freq": 1,
+    "render_mode": "all",
+    "reward_mode": "normalized_dense",
+    "sim_backend": "physx_cuda"
+  },
+  "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+  "env_id": "PickCube-v1",
+  "environment_steps": 1000,
+  "episode_len": 50.0,
+  "eval_episode_len_mean": 50.0,
+  "eval_return_mean": 23.224218368530273,
+  "eval_reward_mean": 0.46448442339897156,
+  "eval_success_at_end_mean": 0.10000000149011612,
+  "eval_success_once_mean": 0.15000000596046448,
+  "evaluation_seed": 0,
+  "experiment": "C",
+  "maniskill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+  "mean_return": 23.224218368530273,
+  "mean_reward": 0.46448442339897156,
+  "metrics": {
+    "episode_len": {
+      "mean": 50.0,
+      "samples": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ]
+    },
+    "return": {
+      "mean": 23.224218368530273,
+      "samples": [
+        20.079490661621094,
+        19.44207191467285,
+        18.340715408325195,
+        20.78368377685547,
+        38.764068603515625,
+        39.662841796875,
+        19.591373443603516,
+        19.638774871826172,
+        21.905681610107422,
+        18.744855880737305,
+        24.62908172607422,
+        21.489519119262695,
+        24.882923126220703,
+        23.71566390991211,
+        21.336624145507812,
+        19.76791000366211,
+        21.840137481689453,
+        20.59181022644043,
+        27.242176055908203,
+        22.034976959228516
+      ]
+    },
+    "reward": {
+      "mean": 0.46448442339897156,
+      "samples": [
+        0.4015898108482361,
+        0.388841450214386,
+        0.3668143153190613,
+        0.4156736731529236,
+        0.7752813696861267,
+        0.7932568192481995,
+        0.39182746410369873,
+        0.3927755057811737,
+        0.43811362981796265,
+        0.3748971223831177,
+        0.49258163571357727,
+        0.4297903776168823,
+        0.49765846133232117,
+        0.47431328892707825,
+        0.42673248052597046,
+        0.39535820484161377,
+        0.4368027448654175,
+        0.4118362069129944,
+        0.5448434948921204,
+        0.4406995475292206
+      ]
+    },
+    "success_at_end": {
+      "mean": 0.10000000149011612,
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "success_once": {
+      "mean": 0.15000000596046448,
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ]
+    }
+  },
+  "success_at_end": 0.10000000149011612,
+  "success_once": 0.15000000596046448,
+  "training_script": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+  "training_seed": 0
+}

@@ -18,6 +18,7 @@
 - 统一 evaluation seed 0，每个 checkpoint 独立评估 20 episodes；
 - [观看代表性 Demo（MP4）](results/videos/pickcube_ppo_seed0_demo.mp4)；
 - [查看完整技术报告](report/report.md)。
+- [打开 PPO 交互式复习课](review/ppo_review.html)：从 PickCube 项目现场推导 Actor/Critic、rollout、GAE、PPO loss 与更新，并附 16 道客观题和 4 道口述题。
 
 ## Quick Start
 
@@ -84,14 +85,17 @@ python -u "$PPO_SCRIPT" \
 
 PPO 的 Actor、Critic、rollout、GAE、loss 与 optimizer 源码导读见 [`notes/04_ppo_code_reading.md`](notes/04_ppo_code_reading.md)。
 
+42 维 state 的逐字段来源、展平顺序及真实可获取性见 [`notes/05_observation_audit.md`](notes/05_observation_audit.md)。审计结论是：当前 state baseline 含物体位姿、相对位置和理想化抓取判定等 privileged information，不能等同于 RGB/RGB-D 或真实机器人可直接获得的 observation。
+
 ## 项目结构
 
 ```text
 maniskill-pickcube-ppo/
   README.md
   notes/                       # 环境、任务、baseline 与实验分析
+  review/                      # 可直接打开的交互式 PPO 复习材料
   scripts/                     # 环境检查、评估、轨迹诊断与多seed脚本
-  source_code/ManiSkill/       # 固定 commit 的官方源码，公开仓库中忽略
+  source_code/ManiSkill-main/  # 固定 commit 的官方源码，公开仓库中忽略
   runs/                        # 本地checkpoint与TensorBoard，公开仓库中忽略
   results/
     logs/                      # 训练和独立评估日志

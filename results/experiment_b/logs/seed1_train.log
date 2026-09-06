@@ -1,0 +1,459 @@
+####
+num_iterations=195 num_envs=1024 num_eval_envs=8
+minibatch_size=1600 batch_size=51200 update_epochs=8
+####
+Epoch: 1, global_step=0
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.0
+eval_return_mean=2.882452964782715
+eval_episode_len_mean=50.0
+eval_reward_mean=0.05764906480908394
+eval_success_at_end_mean=0.0
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_1.pt
+SPS: 2941
+Epoch: 2, global_step=51200
+SPS: 3453
+Epoch: 3, global_step=102400
+SPS: 3645
+Epoch: 4, global_step=153600
+SPS: 3749
+Epoch: 5, global_step=204800
+SPS: 3812
+Epoch: 6, global_step=256000
+SPS: 3851
+Epoch: 7, global_step=307200
+SPS: 3880
+Epoch: 8, global_step=358400
+SPS: 3887
+Epoch: 9, global_step=409600
+SPS: 3892
+Epoch: 10, global_step=460800
+SPS: 3861
+Epoch: 11, global_step=512000
+SPS: 3845
+Epoch: 12, global_step=563200
+SPS: 3855
+Epoch: 13, global_step=614400
+SPS: 3862
+Epoch: 14, global_step=665600
+SPS: 3870
+Epoch: 15, global_step=716800
+SPS: 3876
+Epoch: 16, global_step=768000
+SPS: 3881
+Epoch: 17, global_step=819200
+SPS: 3885
+Epoch: 18, global_step=870400
+SPS: 3889
+Epoch: 19, global_step=921600
+SPS: 3892
+Epoch: 20, global_step=972800
+SPS: 3893
+Epoch: 21, global_step=1024000
+SPS: 3896
+Epoch: 22, global_step=1075200
+SPS: 3899
+Epoch: 23, global_step=1126400
+SPS: 3900
+Epoch: 24, global_step=1177600
+SPS: 3899
+Epoch: 25, global_step=1228800
+SPS: 3897
+Epoch: 26, global_step=1280000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.0
+eval_return_mean=18.721065521240234
+eval_episode_len_mean=50.0
+eval_reward_mean=0.3744213283061981
+eval_success_at_end_mean=0.0
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_26.pt
+SPS: 3836
+Epoch: 27, global_step=1331200
+SPS: 3836
+Epoch: 28, global_step=1382400
+SPS: 3834
+Epoch: 29, global_step=1433600
+SPS: 3831
+Epoch: 30, global_step=1484800
+SPS: 3828
+Epoch: 31, global_step=1536000
+SPS: 3826
+Epoch: 32, global_step=1587200
+SPS: 3822
+Epoch: 33, global_step=1638400
+SPS: 3818
+Epoch: 34, global_step=1689600
+SPS: 3815
+Epoch: 35, global_step=1740800
+SPS: 3812
+Epoch: 36, global_step=1792000
+SPS: 3851
+Epoch: 37, global_step=1843200
+SPS: 3882
+Epoch: 38, global_step=1894400
+SPS: 3887
+Epoch: 39, global_step=1945600
+SPS: 3880
+Epoch: 40, global_step=1996800
+SPS: 3874
+Epoch: 41, global_step=2048000
+SPS: 3878
+Epoch: 42, global_step=2099200
+SPS: 3871
+Epoch: 43, global_step=2150400
+SPS: 3864
+Epoch: 44, global_step=2201600
+SPS: 3888
+Epoch: 45, global_step=2252800
+SPS: 3881
+Epoch: 46, global_step=2304000
+SPS: 3907
+Epoch: 47, global_step=2355200
+SPS: 3897
+Epoch: 48, global_step=2406400
+SPS: 3886
+Epoch: 49, global_step=2457600
+SPS: 3909
+Epoch: 50, global_step=2508800
+SPS: 3898
+Epoch: 51, global_step=2560000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.0
+eval_return_mean=21.573938369750977
+eval_episode_len_mean=50.0
+eval_reward_mean=0.4314787685871124
+eval_success_at_end_mean=0.0
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_51.pt
+SPS: 3857
+Epoch: 52, global_step=2611200
+SPS: 3856
+Epoch: 53, global_step=2662400
+SPS: 3845
+Epoch: 54, global_step=2713600
+SPS: 3857
+Epoch: 55, global_step=2764800
+SPS: 3877
+Epoch: 56, global_step=2816000
+SPS: 3891
+Epoch: 57, global_step=2867200
+SPS: 3906
+Epoch: 58, global_step=2918400
+SPS: 3912
+Epoch: 59, global_step=2969600
+SPS: 3920
+Epoch: 60, global_step=3020800
+SPS: 3930
+Epoch: 61, global_step=3072000
+SPS: 3914
+Epoch: 62, global_step=3123200
+SPS: 3924
+Epoch: 63, global_step=3174400
+SPS: 3933
+Epoch: 64, global_step=3225600
+SPS: 3943
+Epoch: 65, global_step=3276800
+SPS: 3951
+Epoch: 66, global_step=3328000
+SPS: 3952
+Epoch: 67, global_step=3379200
+SPS: 3957
+Epoch: 68, global_step=3430400
+SPS: 3942
+Epoch: 69, global_step=3481600
+SPS: 3948
+Epoch: 70, global_step=3532800
+SPS: 3950
+Epoch: 71, global_step=3584000
+SPS: 3941
+Epoch: 72, global_step=3635200
+SPS: 3937
+Epoch: 73, global_step=3686400
+SPS: 3942
+Epoch: 74, global_step=3737600
+SPS: 3945
+Epoch: 75, global_step=3788800
+SPS: 3952
+Epoch: 76, global_step=3840000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.0
+eval_return_mean=20.372051239013672
+eval_episode_len_mean=50.0
+eval_reward_mean=0.40744102001190186
+eval_success_at_end_mean=0.0
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_76.pt
+SPS: 3937
+Epoch: 77, global_step=3891200
+SPS: 3941
+Epoch: 78, global_step=3942400
+SPS: 3948
+Epoch: 79, global_step=3993600
+SPS: 3954
+Epoch: 80, global_step=4044800
+SPS: 3960
+Epoch: 81, global_step=4096000
+SPS: 3965
+Epoch: 82, global_step=4147200
+SPS: 3951
+Epoch: 83, global_step=4198400
+SPS: 3958
+Epoch: 84, global_step=4249600
+SPS: 3946
+Epoch: 85, global_step=4300800
+SPS: 3952
+Epoch: 86, global_step=4352000
+SPS: 3957
+Epoch: 87, global_step=4403200
+SPS: 3964
+Epoch: 88, global_step=4454400
+SPS: 3969
+Epoch: 89, global_step=4505600
+SPS: 3974
+Epoch: 90, global_step=4556800
+SPS: 3977
+Epoch: 91, global_step=4608000
+SPS: 3981
+Epoch: 92, global_step=4659200
+SPS: 3984
+Epoch: 93, global_step=4710400
+SPS: 3989
+Epoch: 94, global_step=4761600
+SPS: 3994
+Epoch: 95, global_step=4812800
+SPS: 3999
+Epoch: 96, global_step=4864000
+SPS: 4003
+Epoch: 97, global_step=4915200
+SPS: 3990
+Epoch: 98, global_step=4966400
+SPS: 3990
+Epoch: 99, global_step=5017600
+SPS: 3993
+Epoch: 100, global_step=5068800
+SPS: 3996
+Epoch: 101, global_step=5120000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.0
+eval_return_mean=20.950645446777344
+eval_episode_len_mean=50.0
+eval_reward_mean=0.4190128743648529
+eval_success_at_end_mean=0.0
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_101.pt
+SPS: 3981
+Epoch: 102, global_step=5171200
+SPS: 3985
+Epoch: 103, global_step=5222400
+SPS: 3985
+Epoch: 104, global_step=5273600
+SPS: 3986
+Epoch: 105, global_step=5324800
+SPS: 3986
+Epoch: 106, global_step=5376000
+SPS: 3979
+Epoch: 107, global_step=5427200
+SPS: 3982
+Epoch: 108, global_step=5478400
+SPS: 3985
+Epoch: 109, global_step=5529600
+SPS: 3987
+Epoch: 110, global_step=5580800
+SPS: 3976
+Epoch: 111, global_step=5632000
+SPS: 3970
+Epoch: 112, global_step=5683200
+SPS: 3972
+Epoch: 113, global_step=5734400
+SPS: 3974
+Epoch: 114, global_step=5785600
+SPS: 3978
+Epoch: 115, global_step=5836800
+SPS: 3982
+Epoch: 116, global_step=5888000
+SPS: 3986
+Epoch: 117, global_step=5939200
+SPS: 3985
+Epoch: 118, global_step=5990400
+SPS: 3984
+Epoch: 119, global_step=6041600
+SPS: 3974
+Epoch: 120, global_step=6092800
+SPS: 3977
+Epoch: 121, global_step=6144000
+SPS: 3968
+Epoch: 122, global_step=6195200
+SPS: 3970
+Epoch: 123, global_step=6246400
+SPS: 3974
+Epoch: 124, global_step=6297600
+SPS: 3977
+Epoch: 125, global_step=6348800
+SPS: 3980
+Epoch: 126, global_step=6400000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.125
+eval_return_mean=23.26079559326172
+eval_episode_len_mean=50.0
+eval_reward_mean=0.46521592140197754
+eval_success_at_end_mean=0.125
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_126.pt
+SPS: 3971
+Epoch: 127, global_step=6451200
+SPS: 3975
+Epoch: 128, global_step=6502400
+SPS: 3975
+Epoch: 129, global_step=6553600
+SPS: 3977
+Epoch: 130, global_step=6604800
+SPS: 3979
+Epoch: 131, global_step=6656000
+SPS: 3982
+Epoch: 132, global_step=6707200
+SPS: 3984
+Epoch: 133, global_step=6758400
+SPS: 3986
+Epoch: 134, global_step=6809600
+SPS: 3989
+Epoch: 135, global_step=6860800
+SPS: 3993
+Epoch: 136, global_step=6912000
+SPS: 3996
+Epoch: 137, global_step=6963200
+SPS: 3999
+Epoch: 138, global_step=7014400
+SPS: 4003
+Epoch: 139, global_step=7065600
+SPS: 4004
+Epoch: 140, global_step=7116800
+SPS: 4007
+Epoch: 141, global_step=7168000
+SPS: 4009
+Epoch: 142, global_step=7219200
+SPS: 4009
+Epoch: 143, global_step=7270400
+SPS: 4012
+Epoch: 144, global_step=7321600
+SPS: 4013
+Epoch: 145, global_step=7372800
+SPS: 4015
+Epoch: 146, global_step=7424000
+SPS: 4006
+Epoch: 147, global_step=7475200
+SPS: 4008
+Epoch: 148, global_step=7526400
+SPS: 4010
+Epoch: 149, global_step=7577600
+SPS: 4013
+Epoch: 150, global_step=7628800
+SPS: 4013
+Epoch: 151, global_step=7680000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.125
+eval_return_mean=23.02342987060547
+eval_episode_len_mean=50.0
+eval_reward_mean=0.4604686200618744
+eval_success_at_end_mean=0.0
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_151.pt
+SPS: 4004
+Epoch: 152, global_step=7731200
+SPS: 4006
+Epoch: 153, global_step=7782400
+SPS: 4009
+Epoch: 154, global_step=7833600
+SPS: 4012
+Epoch: 155, global_step=7884800
+SPS: 4014
+Epoch: 156, global_step=7936000
+SPS: 4017
+Epoch: 157, global_step=7987200
+SPS: 4020
+Epoch: 158, global_step=8038400
+SPS: 4021
+Epoch: 159, global_step=8089600
+SPS: 4016
+Epoch: 160, global_step=8140800
+SPS: 4014
+Epoch: 161, global_step=8192000
+SPS: 4015
+Epoch: 162, global_step=8243200
+SPS: 4007
+Epoch: 163, global_step=8294400
+SPS: 4009
+Epoch: 164, global_step=8345600
+SPS: 4005
+Epoch: 165, global_step=8396800
+SPS: 3999
+Epoch: 166, global_step=8448000
+SPS: 4000
+Epoch: 167, global_step=8499200
+SPS: 4003
+Epoch: 168, global_step=8550400
+SPS: 4004
+Epoch: 169, global_step=8601600
+SPS: 4007
+Epoch: 170, global_step=8652800
+SPS: 4010
+Epoch: 171, global_step=8704000
+SPS: 4011
+Epoch: 172, global_step=8755200
+SPS: 4014
+Epoch: 173, global_step=8806400
+SPS: 4016
+Epoch: 174, global_step=8857600
+SPS: 4016
+Epoch: 175, global_step=8908800
+SPS: 4018
+Epoch: 176, global_step=8960000
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.25
+eval_return_mean=23.371618270874023
+eval_episode_len_mean=50.0
+eval_reward_mean=0.4674323797225952
+eval_success_at_end_mean=0.125
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/ckpt_176.pt
+SPS: 4008
+Epoch: 177, global_step=9011200
+SPS: 4010
+Epoch: 178, global_step=9062400
+SPS: 4012
+Epoch: 179, global_step=9113600
+SPS: 4013
+Epoch: 180, global_step=9164800
+SPS: 4014
+Epoch: 181, global_step=9216000
+SPS: 4007
+Epoch: 182, global_step=9267200
+SPS: 4010
+Epoch: 183, global_step=9318400
+SPS: 4011
+Epoch: 184, global_step=9369600
+SPS: 4014
+Epoch: 185, global_step=9420800
+SPS: 4014
+Epoch: 186, global_step=9472000
+SPS: 4016
+Epoch: 187, global_step=9523200
+SPS: 4016
+Epoch: 188, global_step=9574400
+SPS: 4017
+Epoch: 189, global_step=9625600
+SPS: 4019
+Epoch: 190, global_step=9676800
+SPS: 4021
+Epoch: 191, global_step=9728000
+SPS: 4023
+Epoch: 192, global_step=9779200
+SPS: 4025
+Epoch: 193, global_step=9830400
+SPS: 4028
+Epoch: 194, global_step=9881600
+SPS: 4031
+Epoch: 195, global_step=9932800
+SPS: 4033
+model saved to /home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/final_ckpt.pt

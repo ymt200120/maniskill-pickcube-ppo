@@ -1,0 +1,7 @@
+completed_episodes=20
+environment_steps=1000
+success_once=0.25000000
+success_at_end=0.20000000
+mean_return=23.99916077
+mean_reward=0.47998324
+output=/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_b/evaluations/seed2.json

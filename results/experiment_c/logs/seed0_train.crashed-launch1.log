@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 2617, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 2601, in main
+    run_training(config)
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 2359, in run_training
+    train_envs, eval_envs = make_envs(config, run_dir)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 1752, in make_envs
+    _assert_observation_space(train.single_observation_space, config.num_envs)
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 1653, in _assert_observation_space
+    assert tuple(space.keys()) == OBS_KEYS, f"observation keys drifted: {tuple(space.keys())}"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: observation keys drifted: ('depth', 'rgb', 'state')

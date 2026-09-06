@@ -1,0 +1,24 @@
+####
+num_iterations=195 num_envs=1024 num_eval_envs=8
+minibatch_size=1600 batch_size=51200 update_epochs=8
+####
+Epoch: 1, global_step=0
+Evaluating
+Evaluated 400 steps resulting in 8 episodes
+eval_success_once_mean=0.0
+eval_return_mean=2.897674560546875
+eval_episode_len_mean=50.0
+eval_reward_mean=0.05795349180698395
+eval_success_at_end_mean=0.0
+Traceback (most recent call last):
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 2629, in <module>
+    raise SystemExit(main())
+                     ^^^^^^
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 2613, in main
+    run_training(config)
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 2461, in run_training
+    _assert_observation_contract(batch["obs"])
+  File "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py", line 1684, in _assert_observation_contract
+    assert isinstance(observation, Mapping)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

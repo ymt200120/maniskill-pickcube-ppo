@@ -1,0 +1,317 @@
+# Experiment C preflight freeze record
+date_utc: 2026-09-05T18:33:49Z
+
+## git status
+ M README.md
+ M notes/01_task_understanding.md
+ A scripts/run_experiment_b.sh
+ A tests/test_experiment_b.py
+?? notes/05_observation_audit.md
+?? notes/06_experiment_b.md
+?? results/experiment_b/
+?? results/experiment_c/
+?? review/
+?? scripts/evaluate_experiment_b.py
+?? scripts/evaluate_experiment_c.py
+?? scripts/ppo_experiment_b.py
+?? scripts/ppo_experiment_c.py
+?? scripts/run_experiment_c.sh
+?? scripts/summarize_experiment_b.py
+?? scripts/summarize_experiment_c.py
+?? tests/_experiment_b_acceptance.py
+?? tests/_experiment_c_acceptance.py
+?? tests/test_experiment_b_artifacts.py
+?? tests/test_experiment_b_checkpoint.py
+?? tests/test_experiment_b_model.py
+?? tests/test_experiment_b_observation.py
+?? tests/test_experiment_b_protocol.py
+?? tests/test_experiment_b_tensorboard.py
+?? tests/test_experiment_c_artifacts.py
+?? tests/test_experiment_c_model.py
+?? tests/test_experiment_c_observation.py
+?? tests/test_experiment_c_protocol.py
+?? tests/test_experiment_c_resume.py
+?? tests/test_experiment_c_tensorboard.py
+
+## git diff --stat (tracked)
+ README.md                      |   6 +-
+ notes/01_task_understanding.md |   2 +
+ scripts/run_experiment_b.sh    | 381 +++++++++++++++++++++++++++++++++++++++++
+ tests/test_experiment_b.py     | 272 +++++++++++++++++++++++++++++
+ 4 files changed, 660 insertions(+), 1 deletion(-)
+
+## source hashes
+07c7ec057b5529da8a967aefe9a66b5f6f5e17a728f97194052b65ad3fa86eb6  scripts/ppo_experiment_c.py
+d57ee93c508b2993522bf6af2d3b4f55a25ac08c5cf3fdb23a812fc662b8fbd8  scripts/evaluate_experiment_c.py
+3b40e895efc6cda8029efae519d06c9415664a256abbadc2d5792ed872865b2e  scripts/summarize_experiment_c.py
+4d68788e8ad1bb8d20f419db9b5df7e4783bb0d100da60aa8d99f25470a164cf  scripts/run_experiment_c.sh
+8385cc98993cb47c96be8bd574760d35106868d555fc456b22cae4023c0b2af2  tests/test_experiment_c_observation.py
+9194fac7f0b41c7a7f2d43f3924ac139abe1a1c8eb09985bcbb6f96f6ed35665  tests/test_experiment_c_model.py
+1862f1c89c6d29c9864b737e67aefeae8b28eaad96546845cfa08fd20c1dcdb5  tests/test_experiment_c_resume.py
+8a8c161e637a28ea7213aa585c1607451278db67f64e2172fd1662c65bc6a47b  tests/test_experiment_c_artifacts.py
+fff430b29e1cc180ab206ad631693cc686e8de25a5b29b9a77311eb07d496e52  tests/test_experiment_c_tensorboard.py
+9d4df5349893c1262afeed397acfc1317745fe76c1e8fdfe6f96ac21f208b672  tests/test_experiment_c_protocol.py
+b13d4d86d6d73a9d8483c3f120dec15aaa1f59f8190f0835c65da1af5ca5a7c8  tests/_experiment_c_acceptance.py
+
+## GPU
+name, memory.total [MiB], memory.used [MiB], memory.free [MiB], driver_version
+NVIDIA GeForce RTX 4070 Ti SUPER, 16376 MiB, 2 MiB, 15945 MiB, 595.84
+
+## runtime
+python 3.11.15
+torch 2.13.0+cu130 cuda 13.0 available True
+
+## pytest full preflight (incl. runner)
+..........ss....sssss...s                                                [100%]
+17 passed, 8 skipped in 4.34s
+
+## validate dry-run (config+contract)
+{
+  "config": {
+    "actual_timesteps": 9984000,
+    "adam_eps": 1e-05,
+    "anneal_lr": false,
+    "batch_size": 51200,
+    "capacity": {
+      "actual_timesteps": 9984000,
+      "minibatch_size": 1600,
+      "num_envs": 1024,
+      "num_iterations": 195,
+      "num_minibatches": 32,
+      "requested_total_timesteps": 10000000
+    },
+    "capture_video": true,
+    "checkpoint": null,
+    "clip_coef": 0.2,
+    "clip_vloss": false,
+    "control_mode": "pd_joint_delta_pos",
+    "cuda": true,
+    "ent_coef": 0.0,
+    "env_id": "PickCube-v1",
+    "eval_freq": 25,
+    "eval_partial_reset": false,
+    "eval_reconfiguration_freq": 1,
+    "finite_horizon_gae": false,
+    "gae_lambda": 0.9,
+    "gamma": 0.8,
+    "learning_rate": 0.0003,
+    "max_grad_norm": 0.5,
+    "minibatch_size": 1600,
+    "mode": "validate",
+    "norm_adv": true,
+    "num_envs": 1024,
+    "num_eval_envs": 8,
+    "num_eval_steps": 50,
+    "num_iterations": 195,
+    "num_minibatches": 32,
+    "num_steps": 50,
+    "obs_mode": "rgb+depth",
+    "partial_reset": true,
+    "reconfiguration_freq": null,
+    "render_mode": "all",
+    "requested_total_timesteps": 10000000,
+    "resume": false,
+    "reward_mode": "normalized_dense",
+    "reward_scale": 1.0,
+    "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m",
+    "save_model": true,
+    "save_train_video_freq": null,
+    "seed": 0,
+    "sim_backend": "physx_cuda",
+    "target_kl": 0.1,
+    "torch_deterministic": true,
+    "track": false,
+    "update_epochs": 8,
+    "vf_coef": 0.5
+  },
+  "contract": {
+    "action": {
+      "control_mode": "pd_joint_delta_pos",
+      "space": "continuous_box"
+    },
+    "capacity_map": {
+      "1024": {
+        "actual_timesteps": 9984000,
+        "minibatch_size": 1600,
+        "num_envs": 1024,
+        "num_iterations": 195,
+        "num_minibatches": 32,
+        "requested_total_timesteps": 10000000
+      },
+      "256": {
+        "actual_timesteps": 9984000,
+        "minibatch_size": 1600,
+        "num_envs": 256,
+        "num_iterations": 780,
+        "num_minibatches": 8,
+        "requested_total_timesteps": 9984000
+      },
+      "512": {
+        "actual_timesteps": 9984000,
+        "minibatch_size": 1600,
+        "num_envs": 512,
+        "num_iterations": 390,
+        "num_minibatches": 16,
+        "requested_total_timesteps": 10000000
+      }
+    },
+    "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+    "observation": {
+      "depth": {
+        "camera": "base_camera",
+        "dtype": "int16",
+        "layout": "NHWC",
+        "normalization_divisor": 1024.0,
+        "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+        "raw_encoding": "int16 millimeters; raw values are not metres",
+        "shape": [
+          128,
+          128,
+          1
+        ],
+        "units": "millimeters"
+      },
+      "excluded_state_fields": [
+        "is_grasped",
+        "obj_pose",
+        "tcp_to_obj_pos",
+        "obj_to_goal_pos"
+      ],
+      "keys": [
+        "rgb",
+        "depth",
+        "state"
+      ],
+      "rgb": {
+        "camera": "base_camera",
+        "dtype": "uint8",
+        "layout": "NHWC",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "state": {
+        "dim": 28,
+        "dtype": "float32",
+        "fields": [
+          {
+            "dim": 9,
+            "name": "qpos"
+          },
+          {
+            "dim": 9,
+            "name": "qvel"
+          },
+          {
+            "dim": 7,
+            "name": "tcp_pose"
+          },
+          {
+            "dim": 3,
+            "name": "goal_pos"
+          }
+        ],
+        "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+      }
+    }
+  },
+  "mode": "validate",
+  "source": {
+    "files": {
+      "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+      "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+      "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+      "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+      "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+    },
+    "inserted_sys_path_index": 0,
+    "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+    "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+    "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+    "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+    "source_env_var": null,
+    "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+    "verification": "resolved_path_and_file_hashes_verified"
+  },
+  "status": "valid"
+}
+
+## POST-FREEZE FIX RECORD (before any training step; formal seed 0 relaunched)
+- 2026-09-06: first runner launch crashed at env construction with
+  "observation keys drifted: ('depth', 'rgb', 'state')" (runtime error).
+  Root cause: ExperimentCObservationWrapper built its single observation
+  space from a plain dict; gym.spaces.Dict sorts plain-dict keys, so the
+  space order drifted from the frozen ("rgb", "depth", "state") contract.
+  Observation VALUES were already in frozen order (runtime probe:
+  keys=('rgb','depth','state')).  Experiment B did not expose this because
+  its ("rgb", "state") order equals its sorted order.
+- Fix: construct the space from an explicitly ordered key/space sequence in
+  scripts/ppo_experiment_c.py (no protocol/config change: same keys, shapes,
+  dtypes, normalization, capacity, optimizer, eval schedule).
+- The crashed launch produced only runs/experiment_c_pickcube_s0_1024envs_10m/
+  run_config.json (manifest written before make_envs); zero rollout/update
+  steps occurred.  That partial directory was removed and seed 0 restarts
+  fresh from global step 0.
+- Full preflight rerun after the fix: see "## pytest after space-order fix".
+
+## pytest after space-order fix
+date_utc: 2026-09-05T18:38:18Z
+ppo_experiment_c.py sha256: aad37903e58d0d177840938a3117e603929bf1a999b9cc7d60cde361c681ccaf
+17 passed, 8 skipped in 4.63s
+
+## POST-FREEZE FIX RECORD 2 (before any PPO update; formal seed 0 relaunched)
+- 2026-09-06: second launch completed environment construction, the runtime
+  RGB-D probe, a full 1024-env 50-step rollout and GAE (no OOM), then crashed
+  at the post-flatten contract assertion: _assert_observation_contract was
+  called with the flattened DictArray, which is not a Mapping.
+- Fix: validate the DictArray leaves explicitly at the call site in
+  scripts/ppo_experiment_c.py (no protocol/config change).
+- Zero PPO updates occurred.  Partial seed 0 directory removed; restart from
+  global step 0.  Logs of the two crashed launches kept as
+  seed0_train.crashed-launch{1,2}.log.
+
+## pytest after DictArray-assert fix
+date_utc: 2026-09-05T18:46:43Z
+ppo_experiment_c.py sha256: 0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87
+17 passed, 8 skipped in 4.60s
+
+## FINAL pytest acceptance (post-training)
+date_utc: 2026-09-05T21:39:37Z
+25 passed in 6.58s
+note: three test-side bugs found and fixed after formal runs (never-executed assertions):
+  1. protocol: common[1:]==common[:1] length-impossible comparison -> element-wise
+  2. tensorboard: eval expected steps double-multiplied eval_freq -> iteration*batch_size
+  3. artifacts: summary_module fixture object referenced as module -> load_summary()
+  Formal data itself was verified correct in all three cases (see audit below).
+
+## WRAP-UP FREEZE RECORD (2026-09-06, final archive pass)
+Formal artifacts below are frozen evidence; hashes recorded read-only.
+
+### Experiment B
+  920c5db375d044a25ff2d9f9b693c3720aeb035acb9c3b90eb42d3741c3d7a53  runs/experiment_b_pickcube_s0_1024envs_10m/final_ckpt.pt
+  a89f7a7e86d5f144e3e2867f147b143bda3a12273e597c256a3082c88e574af2  runs/experiment_b_pickcube_s1_1024envs_10m/final_ckpt.pt
+  be8eaf1e9d530673dbbf3728b3557b88dacf528729e83aa82ed705409cb6d53a  runs/experiment_b_pickcube_s2_1024envs_10m/final_ckpt.pt
+  5db116fd62cc3974fe78f28bf2fad62ecf6bffa162a5f51696fd02e37580930b  results/experiment_b/evaluations/seed0.json
+  346aa631931fc671fc33c724dac95ecb8be7bbe094e80cca72fa0110df3c38d3  results/experiment_b/evaluations/seed1.json
+  bd3783e96faa8d1fbbe604430eeebb3edf04d138cc0ead4a6714812f9dd73ebd  results/experiment_b/evaluations/seed2.json
+  061ec0ec17a363878556f7b5f2c3510d3595632b19eb6535cdce7b3ad5bf8117  results/experiment_b/pickcube_experiment_b_summary.csv
+  7a29220bb12c6e81127af883811b3a65e94adb6e2a36f7c604fdcc0ccae96d6b  results/experiment_b/EXPERIMENT_B_ACCEPTANCE.md
+  tb: runs/experiment_b_pickcube_s0_1024envs_10m/events.out.tfevents.1788540796.Kydio.28288.0
+
+### Experiment C
+  0211c9e3868cc4f75c3a4ae20c09f2c683c0b97fefab5069e2db3ed124ae5e55  runs/experiment_c_pickcube_s0_1024envs_10m/final_ckpt.pt
+  20e5e14fafde38111d6cd6abb138af2ca4092eb6328bbf0343a987701023d744  runs/experiment_c_pickcube_s1_1024envs_10m/final_ckpt.pt
+  c555de123e854ce9ca6230f3eb9aabf79e40e139753bb4fdfb0dfd2dd237cc6c  runs/experiment_c_pickcube_s2_1024envs_10m/final_ckpt.pt
+  92cb97f1c7b4b2f8b2bc3024866e25457ba2915f49bbf24b91eca15bef52ea36  runs/experiment_c_pickcube_s0_1024envs_10m/final_ckpt.pt.state.pt
+  44d59cb1a8de785411d8fc68a877f4897a3e860d23a600cbc6a1dbb68b756460  runs/experiment_c_pickcube_s1_1024envs_10m/final_ckpt.pt.state.pt
+  f1e8036a0a7dc99cea6faadc529be33f18e36565d18e918ad197fe1e48c3feef  runs/experiment_c_pickcube_s2_1024envs_10m/final_ckpt.pt.state.pt
+  92dd2281b7b6cff7476d91b6a29ee04a6a389487dcbeec6764900ae54e42b7c6  results/experiment_c/evaluations/seed0.json
+  b6d73927dfd5afdccce1e180fe7bd7c1e0f5d487832321dce1a8ca8639a9388b  results/experiment_c/evaluations/seed1.json
+  bc0b62e64b8eaee48c6291127e72246e815928955151f3d1e31bd1db76f467ef  results/experiment_c/evaluations/seed2.json
+  4263f6583b06aae257f41d0b00e1a917ce1f6f5b351cc4ddda18ec60ec76c888  results/experiment_c/pickcube_experiment_c_summary.csv
+  12f273d28be7af6f706525909a4b98b477e30d14917a04f08b7e4fe8c45b0148  results/experiment_c/EXPERIMENT_C_ACCEPTANCE.md
+  tb: runs/experiment_c_pickcube_s0_1024envs_10m/events.out.tfevents.1788634040.Kydio.101224.0
+  tb: runs/experiment_c_pickcube_s1_1024envs_10m/events.out.tfevents.1788637013.Kydio.116626.0
+  tb: runs/experiment_c_pickcube_s2_1024envs_10m/events.out.tfevents.1788639970.Kydio.131925.0

@@ -1,0 +1,178 @@
+{
+  "checkpoint": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s2_1024envs_10m/final_ckpt.pt",
+  "completed_episodes": 20,
+  "config": {
+    "capture_video": false,
+    "control_mode": "pd_joint_delta_pos",
+    "env_id": "PickCube-v1",
+    "evaluation_seed": 0,
+    "num_eval_envs": 1,
+    "obs_mode": "rgb",
+    "observation": {
+      "rgb": {
+        "camera": "base_camera",
+        "dtype": "uint8",
+        "shape": [
+          128,
+          128,
+          3
+        ]
+      },
+      "state": {
+        "dim": 28,
+        "goal_pos": 3,
+        "qpos": 9,
+        "qvel": 9,
+        "tcp_pose": 7
+      }
+    },
+    "partial_reset": false,
+    "reconfiguration_freq": 1,
+    "render_mode": "all",
+    "reward_mode": "normalized_dense",
+    "sim_backend": "physx_cuda"
+  },
+  "env_id": "PickCube-v1",
+  "environment_steps": 1000,
+  "episode_len": 50.0,
+  "eval_episode_len_mean": 50.0,
+  "eval_return_mean": 23.999160766601562,
+  "eval_reward_mean": 0.47998324036598206,
+  "eval_success_at_end_mean": 0.20000000298023224,
+  "eval_success_once_mean": 0.25,
+  "evaluation_seed": 0,
+  "experiment": "B",
+  "maniskill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+  "mean_return": 23.999160766601562,
+  "mean_reward": 0.47998324036598206,
+  "metrics": {
+    "episode_len": {
+      "mean": 50.0,
+      "samples": [
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0,
+        50.0
+      ]
+    },
+    "return": {
+      "mean": 23.999160766601562,
+      "samples": [
+        20.49723243713379,
+        22.117874145507812,
+        10.53197193145752,
+        22.704256057739258,
+        25.021291732788086,
+        22.361650466918945,
+        23.402921676635742,
+        10.51173210144043,
+        19.28704071044922,
+        32.8688850402832,
+        19.882173538208008,
+        30.290430068969727,
+        26.192432403564453,
+        28.175382614135742,
+        39.964786529541016,
+        20.186077117919922,
+        24.860267639160156,
+        35.03318786621094,
+        26.374706268310547,
+        19.718914031982422
+      ]
+    },
+    "reward": {
+      "mean": 0.47998324036598206,
+      "samples": [
+        0.40994465351104736,
+        0.44235748052597046,
+        0.21063943207263947,
+        0.454085111618042,
+        0.5004258155822754,
+        0.44723302125930786,
+        0.46805843710899353,
+        0.2102346420288086,
+        0.38574081659317017,
+        0.6573777198791504,
+        0.39764347672462463,
+        0.6058086156845093,
+        0.5238486528396606,
+        0.5635076761245728,
+        0.7992957234382629,
+        0.40372154116630554,
+        0.49720534682273865,
+        0.7006637454032898,
+        0.5274941325187683,
+        0.39437827467918396
+      ]
+    },
+    "success_at_end": {
+      "mean": 0.20000000298023224,
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    "success_once": {
+      "mean": 0.25,
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "success_at_end": 0.20000000298023224,
+  "success_once": 0.25,
+  "training_script": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py"
+}

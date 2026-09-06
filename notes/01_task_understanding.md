@@ -37,6 +37,8 @@ Box(-inf, inf, (1, 42), float32)
 
 我的理解：PPO 策略每一步都会读入这 42 个状态量。它并不是“看视频”操作，而是直接根据机器人、方块和目标点的数值状态决定下一步动作。
 
+进一步的源码审计表明，这 42 维并不都是现实中可直接读取的传感量：`qpos/qvel` 是原始 proprioception，`tcp_pose` 是运动学派生 proprioception，`goal_pos` 是现实接口尚待定义的任务输入，`is_grasped` 是 privileged-like 接触判定，而物体位姿及两个相对位置是 privileged/perception-dependent state。因此当前实验应称为 privileged state baseline。逐字段索引、源码位置、版本哈希及运行时验证限制见 [`notes/05_observation_audit.md`](05_observation_audit.md)。
+
 ## Action
 
 本实验使用 `control_mode="pd_joint_delta_pos"`。实测 action space：
