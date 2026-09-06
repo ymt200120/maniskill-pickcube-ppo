@@ -21,7 +21,9 @@ import torch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CHECKPOINT = PROJECT_ROOT / "runs" / "pickcube_ppo_s0_10m" / "final_ckpt.pt"
-DEFAULT_OUTPUT = PROJECT_ROOT / "results" / "traces" / "pickcube_final_seed0_episode.csv"
+DEFAULT_OUTPUT = (
+    PROJECT_ROOT / "results" / "experiment_a" / "traces" / "pickcube_final_seed0_episode.csv"
+)
 
 def default_maniskill_repo() -> Path:
     configured = os.environ.get("MANISKILL_REPO")

@@ -33,6 +33,10 @@
 
 命令从项目根目录运行：
 
+> 历史命令（保留原始输出路径）：下面的命令块记录 2026-07-26 的实际执行，
+> 因而保留当时的 `tee results/logs/...` 路径，不把历史 provenance 改写。
+> 当前归档位于 `results/experiment_a/logs/`。
+
 ```bash
 python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --num-envs 1024   --num-steps 50   --update-epochs 8   --num-minibatches 32   --total-timesteps 10_000_000   --eval-freq 25   --num-eval-envs 8   --num-eval-steps 50   --seed 0   --exp-name pickcube_ppo_s0_10m   --capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m.log
 ```
@@ -48,7 +52,7 @@ python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1  
 - 训练耗时：约 7 分多钟。`ckpt_1.pt` 与 `final_ckpt.pt` 的文件时间相差约 7 分 11 秒；这只是粗略估计，不包含启动和之后的独立评估时间。
 - 训练显存占用：本次未记录，不能用训练结束后的空闲显存代替。
 - 最终 checkpoint：`runs/pickcube_ppo_s0_10m/final_ckpt.pt`
-- 完整日志：`results/logs/pickcube_ppo_s0_10m.log`
+- 当前归档日志：`results/experiment_a/logs/pickcube_ppo_s0_10m.log`
 
 ## 训练过程中的阶段评估
 
@@ -81,13 +85,17 @@ runs/pickcube_ppo_s0_10m/events.out.tfevents.1785042393.Kydio.26766.0
 tensorboard --logdir runs/pickcube_ppo_s0_10m --port 6006
 ```
 
-已导出曲线：`results/curves/pickcube_ppo_s0_10m_eval_curves.png`
+已导出曲线：`results/experiment_a/curves/pickcube_ppo_s0_10m_eval_curves.png`
 
-对应数据：`results/curves/pickcube_ppo_s0_10m_eval_metrics.csv`
+对应数据：`results/experiment_a/curves/pickcube_ppo_s0_10m_eval_metrics.csv`
 
 ## 最终 checkpoint 独立评估
 
 评估命令：
+
+> 历史命令（保留原始输出路径）：下面的 `tee results/logs/...` 是当时实际
+> 写出的路径，原样保留；当前评估日志归档为
+> `results/experiment_a/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log`。
 
 ```bash
 python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log

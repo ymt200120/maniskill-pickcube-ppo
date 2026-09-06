@@ -43,7 +43,13 @@ from typing import Any
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_MANISKILL_ROOT = PROJECT_ROOT / "source_code" / "ManiSkill-main"
 DEFAULT_TRAINING_SCRIPT = PROJECT_ROOT / "scripts" / "ppo_experiment_b.py"
-DEFAULT_OUTPUT = PROJECT_ROOT / "results" / "tables" / "pickcube_experiment_b_eval.json"
+DEFAULT_OUTPUT = (
+    PROJECT_ROOT
+    / "results"
+    / "experiment_b"
+    / "evaluations"
+    / "manual_eval.json"
+)
 
 # These are the Experiment B contract.  They intentionally are not CLI
 # options: changing them would make results incomparable across seeds.

@@ -29,12 +29,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--logs-dir",
         type=Path,
-        default=Path("results/logs"),
+        default=Path("results/experiment_a/logs"),
     )
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("results/tables/pickcube_ppo_multiseed_summary.csv"),
+        default=Path("results/experiment_a/tables/pickcube_ppo_multiseed_summary.csv"),
     )
     return parser.parse_args()
 

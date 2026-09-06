@@ -20,7 +20,7 @@ if [[ ! -f "$ppo_script" ]]; then
   exit 1
 fi
 
-mkdir -p results/logs
+mkdir -p results/experiment_a/logs
 
 if (( $# > 0 )); then
   training_seeds=("$@")
@@ -35,8 +35,8 @@ for training_seed in "${training_seeds[@]}"; do
     exit 2
   fi
   experiment_name="pickcube_ppo_s${training_seed}_10m"
-  training_log="results/logs/${experiment_name}.log"
-  evaluation_log="results/logs/${experiment_name}_final_ckpt_eval.log"
+  training_log="results/experiment_a/logs/${experiment_name}.log"
+  evaluation_log="results/experiment_a/logs/${experiment_name}_final_ckpt_eval.log"
   checkpoint="runs/${experiment_name}/final_ckpt.pt"
 
   echo
@@ -86,5 +86,5 @@ echo "All requested training seeds and evaluations completed."
 echo "Evaluation summaries:"
 for training_seed in "${training_seeds[@]}"; do
   grep -H "eval_.*_mean=" \
-    "results/logs/pickcube_ppo_s${training_seed}_10m_final_ckpt_eval.log"
+    "results/experiment_a/logs/pickcube_ppo_s${training_seed}_10m_final_ckpt_eval.log"
 done

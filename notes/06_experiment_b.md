@@ -48,12 +48,17 @@
 | `mani_skill/envs/sapien_env.py` | `bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017` |
 | `mani_skill/utils/common.py` | `214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387` |
 
-本次执行前后的记录位留作结果审计：
+正式运行已经完成；以下字段已由 manifest 固化。完整环境、来源 hash、运行目录和
+验收证据见 [`Experiment B technical acceptance`](../results/experiment_b/EXPERIMENT_B_ACCEPTANCE.md)，
+正式评估 JSON 和汇总 CSV 也已归档在 [`results/experiment_b/`](../results/experiment_b/)。
 
 - `contract_version`: `experiment-b-pickcube-rgb-state-v1`
-- `contract_sha256`: `<待正式运行 manifest 填写>`
-- `scripts/ppo_experiment_b.py` `script.sha256`: `<待正式运行时填写>`
-- Python / Torch / CUDA / resolved ManiSkill package：`<待正式运行时填写>`
+- `contract_sha256`: `1ce2618c023cc1c44321d20892229bd29984da551752b9922475ce0eacfff564`
+- `scripts/ppo_experiment_b.py` `script.sha256`:
+  `a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd`
+- Python / Torch / CUDA：`3.11.15` / `2.13.0+cu130` / `13.0`
+- resolved ManiSkill source：`source_code/ManiSkill-main`（formal-run manifest
+  记录的 resolved source；详见 acceptance report）
 
 ## 可复现命令
 
@@ -91,19 +96,20 @@ seed 0、单环境、deterministic、video off、恰好 20 completed episodes）
 
 | training seed | target run directory | evaluation JSON | completed episodes | success_once | success_at_end | mean return | mean reward |
 |---:|---|---|---:|---:|---:|---:|---:|
-| 0 | `runs/experiment_b_pickcube_s0_1024envs_10m/` | `results/experiment_b/evaluations/seed0.json` | 20 | 15.00% | 15.00% (3/20) | 23.764 | 0.4753 |
-| 1 | `runs/experiment_b_pickcube_s1_1024envs_10m/` | `results/experiment_b/evaluations/seed1.json` | 20 | 15.00% | 5.00% (1/20) | 22.182 | 0.4436 |
-| 2 | `runs/experiment_b_pickcube_s2_1024envs_10m/` | `results/experiment_b/evaluations/seed2.json` | 20 | 25.00% | 20.00% (4/20) | 23.999 | 0.4800 |
+| 0 | `runs/experiment_b_pickcube_s0_1024envs_10m/` | [`results/experiment_b/evaluations/seed0.json`](../results/experiment_b/evaluations/seed0.json) | 20 | 15.00% | 15.00% (3/20) | 23.764 | 0.4753 |
+| 1 | `runs/experiment_b_pickcube_s1_1024envs_10m/` | [`results/experiment_b/evaluations/seed1.json`](../results/experiment_b/evaluations/seed1.json) | 20 | 15.00% | 5.00% (1/20) | 22.182 | 0.4436 |
+| 2 | `runs/experiment_b_pickcube_s2_1024envs_10m/` | [`results/experiment_b/evaluations/seed2.json`](../results/experiment_b/evaluations/seed2.json) | 20 | 25.00% | 20.00% (4/20) | 23.999 | 0.4800 |
 | mean | — | — | 60 | 18.33% | 13.33% | 23.315 | 0.4663 |
 | sample std | — | — | — | 5.77 pp | 7.64 pp | 0.988 | 0.0198 |
 
-汇总 CSV（由 raw samples 重算）：`results/experiment_b/pickcube_experiment_b_summary.csv`。
+汇总 CSV（由 raw samples 重算）：
+[`results/experiment_b/pickcube_experiment_b_summary.csv`](../results/experiment_b/pickcube_experiment_b_summary.csv)。
 
 验收与 warning：
 
 - `Experiment B technical acceptance: PASS.` 详见
-  `results/experiment_b/EXPERIMENT_B_ACCEPTANCE.md`（Experiment B 专项验收套件
-  61/61 通过；最终 targeted suite 以仓库当前状态为准）。
+  [`results/experiment_b/EXPERIMENT_B_ACCEPTANCE.md`](../results/experiment_b/EXPERIMENT_B_ACCEPTANCE.md)
+  （Experiment B 专项验收套件 61/61 通过；最终 targeted suite 以仓库当前状态为准）。
 - WARNING（non-blocking）：seed 1 观测到 transient approx_kl 峰值 ≈ 8.0419（seed 0
   ≈ 0.64，seed 2 ≈ 1.31），高于 target_kl=0.1；相邻更新回落、全流有限、训练完成。
   仅作为训练动力学 warning 记录，不建立 KL 与低 success 之间的因果关系，也未因此

@@ -8,31 +8,53 @@
 
 这里比较的是同一次正式训练保存的三个 checkpoint，不是三次独立训练。这样可以观察同一策略的学习过程，但不能回答不同 seed 之间是否稳定。
 
+### 命名边界：历史 checkpoint 阶段 vs 当前 observation experiments
+
+本文的 A/B/C 是这次 state baseline 内部的**历史 checkpoint 阶段标签**：A=初始、
+B=中期、C=最终。它们不是当前按 observation 划分的正式实验编号。当前
+Observation Experiments 的编号固定为：A=`state` baseline（见
+[`notes/02_baseline.md`](02_baseline.md)）、B=RGB+state（见
+[`notes/06_experiment_b.md`](06_experiment_b.md)）、C=RGB-D+state（见
+[`notes/07_experiment_c.md`](07_experiment_c.md)）。下文称“阶段 A/B/C”时，均指
+本节的历史 checkpoint 对比，不指后两项视觉实验。
+
 每个 checkpoint 都使用 evaluation seed 0、1 个并行评估环境、1000 个总评估步数。PickCube 每个 episode 最多50步，因此每组得到20个 episodes。
 
-| 实验 | checkpoint | 训练步数 | 任务 | obs_mode | reward_mode | 训练 seed | `success_at_end` |
+| checkpoint 阶段（历史标签） | checkpoint | 训练步数 | 任务 | obs_mode | reward_mode | 训练 seed | `success_at_end` |
 |---|---|---:|---|---|---|---:|---:|
-| A：初始 | `ckpt_1.pt` | 0 | PickCube-v1 | state | normalized_dense | 0 | 0% |
-| B：中期 | `ckpt_51.pt` | 2,560,000 | PickCube-v1 | state | normalized_dense | 0 | 35% |
-| C：最终 | `final_ckpt.pt` | 9,984,000 | PickCube-v1 | state | normalized_dense | 0 | 100% |
+| 阶段 A：初始 | `ckpt_1.pt` | 0 | PickCube-v1 | state | normalized_dense | 0 | 0% |
+| 阶段 B：中期 | `ckpt_51.pt` | 2,560,000 | PickCube-v1 | state | normalized_dense | 0 | 35% |
+| 阶段 C：最终 | `final_ckpt.pt` | 9,984,000 | PickCube-v1 | state | normalized_dense | 0 | 100% |
 
 ## 执行命令
 
 三个 checkpoint 都来自 `notes/02_baseline.md` 中记录的同一次正式训练。独立评估命令只有 checkpoint 路径和日志文件名不同。
 
-### 实验 A：初始 checkpoint
+### Checkpoint 阶段 A（历史标签）：初始 checkpoint
+
+> 历史命令（保留原始输出路径）：该命令块来自旧版 checkpoint 记录，
+> `tee results/logs/...` 原样保留以维护 provenance；当前归档日志见
+> `results/experiment_a/logs/pickcube_ppo_s0_10m_ckpt_1_eval.log`。
 
 ```bash
 python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/ckpt_1.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_ckpt_1_eval.log
 ```
 
-### 实验 B：中期 checkpoint
+### Checkpoint 阶段 B（历史标签）：中期 checkpoint
+
+> 历史命令（保留原始输出路径）：该命令块来自旧版 checkpoint 记录，
+> `tee results/logs/...` 原样保留以维护 provenance；当前归档日志见
+> `results/experiment_a/logs/pickcube_ppo_s0_10m_ckpt_51_eval.log`。
 
 ```bash
 python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/ckpt_51.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_ckpt_51_eval.log
 ```
 
-### 实验 C：最终 checkpoint
+### Checkpoint 阶段 C（历史标签）：最终 checkpoint
+
+> 历史命令（保留原始输出路径）：该命令块来自旧版 checkpoint 记录，
+> `tee results/logs/...` 原样保留以维护 provenance；当前归档日志见
+> `results/experiment_a/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log`。
 
 ```bash
 python -u $MANISKILL_REPO/examples/baselines/ppo/ppo.py   --env-id PickCube-v1   --evaluate   --checkpoint runs/pickcube_ppo_s0_10m/final_ckpt.pt   --num-envs 1   --num-eval-envs 1   --num-eval-steps 1000   --seed 0   --no-capture-video   2>&1 | tee results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
@@ -48,24 +70,24 @@ TensorBoard 原始日志：
 runs/pickcube_ppo_s0_10m/events.out.tfevents.1785042393.Kydio.26766.0
 ```
 
-曲线图片：`results/curves/pickcube_ppo_s0_10m_eval_curves.png`
+曲线图片：`results/experiment_a/curves/pickcube_ppo_s0_10m_eval_curves.png`
 
-对应数据：`results/curves/pickcube_ppo_s0_10m_eval_metrics.csv`
+对应数据：`results/experiment_a/curves/pickcube_ppo_s0_10m_eval_metrics.csv`
 
 ### 三个 checkpoint 的独立评估
 
-| 实验 | 训练步数 | `success_once` | `success_at_end` | 平均 episode return | 平均每步 reward |
+| checkpoint 阶段（历史标签） | 训练步数 | `success_once` | `success_at_end` | 平均 episode return | 平均每步 reward |
 |---|---:|---:|---:|---:|---:|
-| A：初始 | 0 | 0% | 0% | 3.388 | 0.068 |
-| B：中期 | 2,560,000 | 45% | 35% | 27.663 | 0.553 |
-| C：最终 | 9,984,000 | 100% | 100% | 40.173 | 0.803 |
+| 阶段 A：初始（历史标签） | 0 | 0% | 0% | 3.388 | 0.068 |
+| 阶段 B：中期（历史标签） | 2,560,000 | 45% | 35% | 27.663 | 0.553 |
+| 阶段 C：最终（历史标签） | 9,984,000 | 100% | 100% | 40.173 | 0.803 |
 
-原始日志：
+当前归档日志：
 
 ```text
-results/logs/pickcube_ppo_s0_10m_ckpt_1_eval.log
-results/logs/pickcube_ppo_s0_10m_ckpt_51_eval.log
-results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
+results/experiment_a/logs/pickcube_ppo_s0_10m_ckpt_1_eval.log
+results/experiment_a/logs/pickcube_ppo_s0_10m_ckpt_51_eval.log
+results/experiment_a/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
 ```
 
 ## 分析
@@ -102,7 +124,7 @@ results/logs/pickcube_ppo_s0_10m_final_ckpt_eval.log
 | 均值 | 98.33% | 98.33% | 59/60 | 39.611 |
 | seed 间样本标准差 | 2.89% | 2.89% | — | 0.920 |
 
-三个训练 seed 的最终表现接近，说明当前配置在本次有限样本下总体稳定；seed 2 的一次失败也说明不能宣称普遍100%成功。完整数据见 `results/tables/pickcube_ppo_multiseed_summary.csv`。
+三个训练 seed 的最终表现接近，说明当前配置在本次有限样本下总体稳定；seed 2 的一次失败也说明不能宣称普遍100%成功。完整数据见 `results/experiment_a/tables/pickcube_ppo_multiseed_summary.csv`。
 
 ### 哪种 reward mode 更稳定？
 

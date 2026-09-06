@@ -31,12 +31,12 @@ events.out.tfevents.*
 *.npy
 *.npz
 
-# Keep the curated files under results/, including:
-# - logs/*.log
-# - curves/*.png and *.csv
-# - tables/*.csv
-# - videos/pickcube_ppo_seed0_demo.mp4
-# - traces/*.csv
+# Keep the curated Experiment A files under results/experiment_a/, including:
+# - results/experiment_a/logs/*.log
+# - results/experiment_a/curves/*.png and *.csv
+# - results/experiment_a/tables/*.csv
+# - results/experiment_a/videos/pickcube_ppo_seed0_demo.mp4
+# - results/experiment_a/traces/*.csv
 
 # OS
 .DS_Store
