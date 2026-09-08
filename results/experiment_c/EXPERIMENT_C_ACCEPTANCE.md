@@ -1,185 +1,171 @@
-# Experiment C technical acceptance — PickCube RGB-D + state
+# 实验 C 技术验收 — PickCube RGB-D + state
 
-Contract: `experiment-c-pickcube-rgbd-state-v1` · Executed 2026-09-06 ·
-Runner: `scripts/run_experiment_c.sh` (fixed 1024 envs, seeds 0→1→2, no
-capacity fallback, no in-runner resume) · Trainer:
-`scripts/ppo_experiment_c.py` · Evaluator: `scripts/evaluate_experiment_c.py` ·
-Summary: `scripts/summarize_experiment_c.py`.
+契约：`experiment-c-pickcube-rgbd-state-v1` · 执行日期 2026-09-06 ·
+运行器：`scripts/run_experiment_c.sh`（固定 1024 环境，seed 顺序 0→1→2，无
+容量回退，运行器内不 resume） · 训练器：
+`scripts/ppo_experiment_c.py` · 评估器：`scripts/evaluate_experiment_c.py` ·
+汇总：`scripts/summarize_experiment_c.py`。
 
-Final source hashes (SHA-256, first 16 hex chars):
+最终源码哈希（SHA-256，取前 16 个十六进制字符）：
 
-| file | sha256 (prefix) |
+| 文件 | sha256（前缀） |
 |---|---|
 | `scripts/ppo_experiment_c.py` | `0362643587b41b9f` |
 | `scripts/run_experiment_c.sh` | `4d68788e8ad1bb8d` |
 | `scripts/evaluate_experiment_c.py` | `d57ee93c508b2993` |
 | `scripts/summarize_experiment_c.py` | `3b40e895efc6cda8` |
 
-The pre-freeze hash trail (including the two pre-training fix records) is in
-`results/experiment_c/logs/preflight.log`.
+冻结前的哈希链（含两条训练前修复记录）见
+`results/experiment_c/logs/preflight.log`。
 
-## 1. Actual RGB-D observation contract (runtime, from run manifests)
+## 1. 实际生效的 RGB-D 观测契约（运行时，来自运行清单）
 
-Recorded by the trainer on the first real train reset of each formal run
-(`runtime_observation` in `run_config.json`), identical in kind for all three
-seeds (seed 0 values shown):
+由训练器在每个正式运行首次真实训练 reset 时记录（`run_config.json` 中的
+`runtime_observation`），三个 seed 在种类上完全一致（以 seed 0 数值为
+例）：
 
-- `rgb`: `base_camera`, shape `[128, 128, 3]`, dtype `uint8`, NHWC, range
-  [0, 255];
-- `depth`: `base_camera`, shape `[128, 128, 1]`, dtype `int16`, NHWC, raw int16
-  millimetres, runtime min/max = 245.0 / 9436.0, finite_ratio = 1.0 (the
-  pre-experiment single-env probe reported 272 / 9436; both are the same
-  sensor contract);
-- `state`: shape `[28]`, dtype `float32`, exact composition
-  `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3)`;
-- privileged fields excluded by contract and verified by tests:
-  `is_grasped`, `obj_pose`, `tcp_to_obj_pos`, `obj_to_goal_pos`;
-- no segmentation / point cloud / object mask / oracle object pose / second
-  camera / privileged geometry anywhere in the policy input.
+- `rgb`：来自 `base_camera`，shape `[128, 128, 3]`，dtype `uint8`，NHWC，
+  取值范围 [0, 255]；
+- `depth`：来自 `base_camera`，shape `[128, 128, 1]`，dtype `int16`，NHWC，
+  原始 int16 毫米值，运行时 min/max = 245.0 / 9436.0，finite_ratio = 1.0
+  （实验前单环境探测报告 272 / 9436；两者是同一传感器契约）；
+- `state`：shape `[28]`，dtype `float32`，精确组成为
+  `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3)`；
+- 契约排除并经测试验证的特权字段：
+  `is_grasped`、`obj_pose`、`tcp_to_obj_pos`、`obj_to_goal_pos`；
+- 策略输入中不含分割 / 点云 / 物体掩码 / oracle 物体位姿 / 第二相机 /
+  特权几何。
 
-## 2. Depth preprocessing
+## 2. 深度预处理
 
-Depth stays `int16` through storage and the rollout buffer
-(`DictArray` asserts it) and is converted exactly once, inside
-`NatureCNN.forward`: `depth.float().permute(0,3,1,2) / 1024.0`, concatenated
-with `rgb.float()/255.0` into a 4-channel input. The frozen contract records
-`normalization_divisor: 1024.0`, and the manifest runtime evidence records
-`policy_normalization_divisor: 1024.0`.
+深度从存储到 rollout buffer 全程保持 `int16`（`DictArray` 会断言这一
+点），且只在 `NatureCNN.forward` 内转换一次：
+`depth.float().permute(0,3,1,2) / 1024.0`，与 `rgb.float()/255.0` 拼接成
+4 通道输入。冻结契约记录 `normalization_divisor: 1024.0`，清单中的运行时
+证据记录 `policy_normalization_divisor: 1024.0`。
 
-## 3. Preflight tests
+## 3. 预检测试
 
-- Pre-training (after runner completion and the two pre-training fixes,
-  before seed 0): `17 passed, 8 skipped` — the 8 skips were exactly the
-  artifact-dependent tests (formal runs/evaluations absent).
-- Post-training final acceptance: `25 passed, 0 failed, 0 skipped`
-  (all six `tests/test_experiment_c_*.py` files, artifact tests included).
-- Three test-side bugs were found when artifact tests first executed; formal
-  data was verified correct in all three cases before fixing (see §13).
+- 训练前（运行器完成且两处训练前修复之后、seed 0 之前）：
+  `17 通过，8 跳过` — 8 个跳过恰为依赖产物的测试（当时尚无正式运行/
+  评估）。
+- 训练后最终验收：`25 通过，0 失败，0 跳过`
+  （全部六个 `tests/test_experiment_c_*.py` 文件，产物测试包括在内）。
+- 产物测试首次执行时发现三个测试侧 bug；三处均已先验证正式数据正确，
+  再进行修复（见 §13）。
 
-## 4. 1024 envs directly?
+## 4. 是否直接用满 1024 个环境？
 
-Yes. The first launch crashed at environment construction (space key order),
-the second completed a full 1024-env RGB-D rollout+GAE and crashed on a
-type-technical assertion; both were fixed before any training step existed and
-seed 0 was relaunched from scratch. The formal runs then trained at 1024 envs
-with no OOM and no fallback: ~12.7 GiB / 16 GiB VRAM, SPS ≈ 3000–3320,
-≈55 min per seed.
+是。第一次启动在环境构造阶段崩溃（空间键顺序问题），第二次完成了完整的
+1024 环境 RGB-D rollout+GAE 后因一个类型技术性断言崩溃；两次都在出现任何
+训练步之前修复，seed 0 从头重启。随后正式运行以 1024 环境训练，无 OOM、
+无回退：约 12.7 GiB / 16 GiB 显存，SPS ≈ 3000–3320，每个 seed 约 55 分钟。
 
-## 5. Seed completion
+## 5. Seed 完成情况
 
-All three seeds trained fresh (`checkpoint=None`, random init, identical
-config apart from seed/run identity), each reaching the verified boundary
-`iteration=195`, `global_step=9,984,000`, with a finite final checkpoint, a
-paired atomic training-state sidecar, and one TensorBoard event stream. No
-resume was ever needed or performed (`resume_history` absent in all three
-manifests).
+三个 seed 均全新训练（`checkpoint=None`，随机初始化，除 seed/运行标识外
+配置一致），各自到达已核验的边界 `iteration=195`、
+`global_step=9,984,000`，最终 checkpoint 数值有限，配有成对的原子训练状态
+sidecar，并各有一条 TensorBoard 事件流。全程无需也未执行任何 resume
+（三份清单中均无 `resume_history`）。
 
-## 6–9. Per-seed results (evaluation seed 0, 1 env, deterministic, video off,
-exactly 20 completed episodes each)
+## 6–9. 各 seed 结果（评估 seed 0、单环境、确定性、关闭视频、每个恰 20 个完成回合）
 
-| training seed | success_once | success_at_end | mean return | mean reward |
+| 训练 seed | success_once | success_at_end | 平均 return | 平均 reward |
 |---:|---:|---:|---:|---:|
 | 0 | 15.00% | 10.00% | 23.224 | 0.4645 |
 | 1 | 5.00% | 5.00% | 22.643 | 0.4529 |
 | 2 | 15.00% | 10.00% | 23.184 | 0.4637 |
-| mean | 11.67% | 8.33% | 23.017 | 0.4603 |
-| sample std | 5.77 pp | 2.89 pp | 0.325 | 0.0065 |
+| 均值 | 11.67% | 8.33% | 23.017 | 0.4603 |
+| 样本标准差 | 5.77 pp | 2.89 pp | 0.325 | 0.0065 |
 
-Raw sample arrays: `results/experiment_c/evaluations/seed{0,1,2}.json`.
-Aggregates recomputed from the raw arrays by `summarize_experiment_c.py` into
-`results/experiment_c/pickcube_experiment_c_summary.csv` (not the reverse).
+原始样本数组：`results/experiment_c/evaluations/seed{0,1,2}.json`。
+汇总值由 `summarize_experiment_c.py` 从原始数组复算写入
+`results/experiment_c/pickcube_experiment_c_summary.csv`（而非反向生成）。
 
-## 10. Experiment B vs C (same evaluator protocol, 20 episodes × 3 seeds)
+## 10. 实验 B 对比 C（同一评估协议，20 回合 × 3 seed）
 
-| metric | B (RGB + state) | C (RGB-D + state) | Δ (C − B) |
+| 指标 | B（RGB + state） | C（RGB-D + state） | Δ（C − B） |
 |---|---:|---:|---:|
 | success_once | 18.33% ± 5.77 pp | 11.67% ± 5.77 pp | −6.67 pp |
 | success_at_end | 13.33% ± 7.64 pp | 8.33% ± 2.89 pp | −5.00 pp |
-| mean return | 23.315 ± 0.988 | 23.017 ± 0.325 | −0.298 |
-| mean reward | 0.4663 ± 0.0198 | 0.4603 ± 0.0065 | −0.0060 |
+| 平均 return | 23.315 ± 0.988 | 23.017 ± 0.325 | −0.298 |
+| 平均 reward | 0.4663 ± 0.0198 | 0.4603 ± 0.0065 | −0.0060 |
 
-Reading (descriptive only; n=3 training seeds, 20 evaluation episodes per
-checkpoint; no significance claims): C showed smaller cross-seed dispersion in
-this 3-seed sample — the success_at_end sample standard deviation decreased
-from B's 7.64 pp to C's 2.89 pp (return sample std from 0.988 to 0.325). With
-only three seeds this is not generalized into a stability claim. Training
-dynamics stayed healthy (final explained variance ≥ 0.948). Under the frozen
-10M-step PPO protocol, adding depth did not produce an observable improvement
-in PickCube final success rate. Low success is not a technical failure: the
-frozen protocol was executed exactly as specified.
+解读（仅描述性；n=3 个训练 seed，每个 checkpoint 20 个评估回合；不作显著
+性断言）：在这个 3-seed 样本中 C 的跨 seed 离散度更小 —
+success_at_end 的样本标准差从 B 的 7.64 pp 降到 C 的 2.89 pp（return 样本
+标准差从 0.988 降到 0.325）。只有三个 seed，不据此推广为稳定性结论。训练
+动力学保持健康（最终 explained variance ≥ 0.948）。在冻结的 10M 步 PPO
+协议下，加入深度没有带来可观察的 PickCube 最终成功率提升。低成功率不是
+技术失败：冻结协议被严格按要求执行。
 
-## 11. Checkpoint integrity
+## 11. Checkpoint 完整性
 
-- `final_ckpt.pt` present and nonempty for all seeds (11.9 MB each);
-- loads as a plain Agent state_dict (weights_only) — runner gate + tests;
-- all weights finite (NaN/Inf check passed for every seed);
-- paired sidecar `final_ckpt.pt.state.pt` and rolling `training_state.pt`
-  verified at the final boundary (iteration 195, global step 9,984,000) with
-  matching seed, frozen resume-config and contract identity.
+- 所有 seed 的 `final_ckpt.pt` 均存在且非空（每个 11.9 MB）；
+- 能以普通 Agent state_dict（weights_only）加载 — 运行器门禁 + 测试；
+- 所有权重有限（每个 seed 均通过 NaN/Inf 检查）；
+- 成对 sidecar `final_ckpt.pt.state.pt` 与滚动 `training_state.pt` 已在
+  最终边界（iteration 195，global step 9,984,000）核验，seed、冻结
+  resume 配置与契约标识均匹配。
 
-## 12. TensorBoard audit (read-only, all three seeds)
+## 12. TensorBoard 审计（只读，覆盖全部三个 seed）
 
-- Streams checked: success, episodic return/reward (eval + train), policy
-  loss, value loss, entropy, old/approx KL, clipfrac, explained variance,
-  learning rate, SPS, timing.
-- NaN/Inf: none (0 non-finite points across all streams).
-- Step continuity: update streams cover exactly 51200…9,984,000 (195 points);
-  eval streams exactly [0, 1.28M, …, 8.96M]; single event file per seed; no
-  resume stitching.
-- No training collapse: final explained variance 0.948 / 0.962 / 0.955
-  (max ≥ 0.962); losses bounded; entropy collapses from ≈7.33 to ≈0
-  (near-deterministic policy) in all seeds — same qualitative pattern as the
-  state/RGB experiments.
-- WARNING (KL spikes, recorded, not acted upon): per-seed max approx_kl =
-  0.723 (seed 0), 19.237 (seed 1), 2.348 (seed 2); mean 0.115 / 0.254 / 0.108.
-  Seed 1's peak exceeds the B seed 1 peak (8.0419). `target_kl=0.1`
-  early-stopped epochs as designed; per the frozen plan the PPO protocol was
-  not modified in response.
+- 检查的曲线：success、回合 return/reward（eval + train）、policy
+  loss、value loss、entropy、old/approx KL、clipfrac、explained
+  variance、学习率、SPS、计时。
+- NaN/Inf：无（所有曲线共 0 个非有限点）。
+- 步数连续性：更新曲线恰覆盖 51200…9,984,000（195 个点）；评估曲线恰为
+  [0, 1.28M, …, 8.96M]；每个 seed 单一事件文件；无 resume 拼接。
+- 无训练崩溃：最终 explained variance 0.948 / 0.962 / 0.955
+  （最大 ≥ 0.962）；loss 有界；entropy 在所有 seed 中都从 ≈7.33 收缩到
+  ≈0（接近确定性策略）— 与 state/RGB 实验的定性模式一致。
+- 警告（KL 尖峰，仅记录，未据此改动）：各 seed 的 max approx_kl =
+  0.723（seed 0）、19.237（seed 1）、2.348（seed 2）；均值
+  0.115 / 0.254 / 0.108。Seed 1 的峰值超过 B 实验 seed 1 的峰值
+  （8.0419）。`target_kl=0.1` 按设计提前终止 epoch；按冻结计划，PPO
+  协议未因此修改。
 
-## 13. Test-side findings after formal runs (data verified unaffected)
+## 13. 正式运行后的测试侧发现（已验证数据未受影响）
 
 1. `test_experiment_c_protocol.py::test_formal_manifests_share_c_contract_and_source_hashes`
-   asserted `common[1:] == common[:1]` — a 2-element vs 1-element list
-   comparison that can never pass. Fixed to element-wise comparison. The three
-   manifests' configs were verified identical (excluding seed/run_dir) by
-   direct inspection before fixing.
+   断言了 `common[1:] == common[:1]` — 这是 2 元素列表对 1 元素列表的
+   比较，永远不可能通过。已修复为逐元素比较。修复前已通过直接检查确认
+   三份清单的配置（除 seed/run_dir 外）完全一致。
 2. `test_experiment_c_tensorboard.py::test_c_evaluation_stream_has_global_zero_and_frozen_interval`
-   multiplied the iteration index by the 25-iteration interval (double
-   counting `eval_freq`), predicting steps 32M apart. Fixed to
-   `iteration * batch_size`; the recorded steps [0, 1.28M, …, 8.96M] match the
-   trainer design and Experiment B's accepted TensorBoard schedule.
-3. `test_experiment_c_artifacts.py` compared against `summary_module.OBS_MODE`
-   where `summary_module` was a fixture object, not the summary module; fixed
-   to `load_summary().OBS_MODE`.
-4. (Pre-training, §3) artifacts test carried two stale `"rgbd"` literals from
-   the obs-mode migration; frozen value is `"rgb+depth"`.
+   把迭代下标乘以 25 迭代间隔（重复计入 `eval_freq`），预测出相隔 32M 的
+   步数。已修复为 `iteration * batch_size`；记录的步数
+   [0, 1.28M, …, 8.96M] 与训练器设计及实验 B 已验收的 TensorBoard 调度
+   一致。
+3. `test_experiment_c_artifacts.py` 与 `summary_module.OBS_MODE` 比较，但
+   `summary_module` 是 fixture 对象而非汇总模块；已修复为
+   `load_summary().OBS_MODE`。
+4. （训练前，§3）产物测试残留两个 obs-mode 迁移前的过时 `"rgbd"`
+   字面量；冻结值为 `"rgb+depth"`。
 
-No formal training artifact was modified at any point; all fixes were to test
-code or to pre-training implementation. The full audit trail is
-`results/experiment_c/logs/preflight.log`.
+任何时刻均未修改正式训练产物；所有修复都只涉及测试代码或训练前实现。
+完整审计链见 `results/experiment_c/logs/preflight.log`。
 
-## 14. Key artifact paths
+## 14. 关键产物路径
 
-- Runs: `runs/experiment_c_pickcube_s{0,1,2}_1024envs_10m/`
-  (`run_config.json`, `final_ckpt.pt`, `final_ckpt.pt.state.pt`,
-  `training_state.pt`, `latest_ckpt.pt`, `ckpt_{1..176}.pt` at eval points,
-  `events.out.tfevents.*`, `videos/` training-stage evaluation clips)
-- Raw evaluations: `results/experiment_c/evaluations/seed{0,1,2}.json`
-- Summary CSV: `results/experiment_c/pickcube_experiment_c_summary.csv`
-- Logs: `results/experiment_c/logs/` (`runner.log`, `preflight.log`,
-  `seed{0,1,2}_train.log`, `seed{0,1,2}_eval.log`,
-  `seed0_train.crashed-launch{1,2}.log` pre-training launch autopsies)
-- Notes: `notes/07_experiment_c.md`
+- 运行目录：`runs/experiment_c_pickcube_s{0,1,2}_1024envs_10m/`
+  （`run_config.json`、`final_ckpt.pt`、`final_ckpt.pt.state.pt`、
+  `training_state.pt`、`latest_ckpt.pt`、评估点的 `ckpt_{1..176}.pt`、
+  `events.out.tfevents.*`、`videos/` 训练阶段评估片段）
+- 原始评估：`results/experiment_c/evaluations/seed{0,1,2}.json`
+- 汇总 CSV：`results/experiment_c/pickcube_experiment_c_summary.csv`
+- 日志：`results/experiment_c/logs/`（`runner.log`、`preflight.log`、
+  `seed{0,1,2}_train.log`、`seed{0,1,2}_eval.log`、
+  `seed0_train.crashed-launch{1,2}.log` 为训练前启动崩溃剖析）
+- 笔记：`notes/07_experiment_c.md`
 
-## Verdict
+## 结论
 
-All core technical acceptance checks pass: contract-exact RGB-D observations,
-frozen depth preprocessing, frozen PPO protocol at fixed 1024 capacity,
-three complete verified seeds, strict 20-episode evaluations, raw-to-summary
-recomputation, checkpoint/sidecar integrity, continuous finite TensorBoard
-streams.
+全部核心技术验收检查通过：契约精确的 RGB-D 观测、冻结的深度预处理、
+固定 1024 容量下的冻结 PPO 协议、三个完整且经核验的 seed、严格的 20 回合
+评估、原始数据到汇总的复算、checkpoint/sidecar 完整性、连续且有限的
+TensorBoard 曲线。
 
-**Experiment C technical acceptance: PASS.**
+**实验 C 技术验收：通过（PASS）。**
 
-(KL-spike WARNING on seed 1 is recorded in §12; per protocol it is a
-monitoring finding, not a failure.)
+（seed 1 的 KL 尖峰警告记录于 §12；按协议它属于监控发现，而非失败。）

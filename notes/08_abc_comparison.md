@@ -1,113 +1,97 @@
-# A/B/C observation comparison
+# A/B/C 观测对比
 
-This note freezes the interpretation boundary for the three PickCube studies.
-It complements the full report in [`report/report.md`](../report/report.md)
-and does not redefine any experiment or modify its artifacts.
+本文冻结三项 PickCube 研究的解释边界。它是对
+[`report/report.md`](../report/report.md) 完整报告的补充，不重新定义任何实验，
+也不修改其 artifacts。
 
-## Observation contract
+## 观测契约
 
-All experiments use `PickCube-v1`, `normalized_dense` reward, and
-`pd_joint_delta_pos` actions. The important difference is what reaches the
-policy:
+所有实验均使用 `PickCube-v1`、`normalized_dense` reward 和
+`pd_joint_delta_pos` 动作。关键区别在于进入 policy 的是什么：
 
-| Experiment | Policy observation | Explicitly excluded | Encoder |
+| 实验 | Policy 观测 | 显式排除字段 | Encoder |
 |---|---|---|---|
-| A | 42D state: `qpos(9)`, `qvel(9)`, `is_grasped(1)`, `tcp_pose(7)`, `goal_pos(3)`, `obj_pose(7)`, `tcp_to_obj_pos(3)`, `obj_to_goal_pos(3)` | — | Separate actor/critic state MLPs |
-| B | RGB `128×128×3` `uint8` + 28D `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3)` state | `is_grasped`, `obj_pose`, `tcp_to_obj_pos`, `obj_to_goal_pos` | NatureCNN → 256, state Linear → 256, concatenate 512, separate actor/critic heads |
-| C | B plus depth `128×128×1` `int16` millimetres | Same four fields as B | Four-channel NatureCNN → 256, state Linear → 256, concatenate 512, separate actor/critic heads |
+| A | 42 维 state：`qpos(9)`、`qvel(9)`、`is_grasped(1)`、`tcp_pose(7)`、`goal_pos(3)`、`obj_pose(7)`、`tcp_to_obj_pos(3)`、`obj_to_goal_pos(3)` | — | 独立的 actor/critic state MLP |
+| B | RGB `128×128×3` `uint8` + 28 维 `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3)` state | `is_grasped`、`obj_pose`、`tcp_to_obj_pos`、`obj_to_goal_pos` | NatureCNN → 256、state Linear → 256、拼接为 512、独立的 actor/critic heads |
+| C | 在 B 基础上加 depth `128×128×1` `int16`（毫米） | 与 B 相同的四个字段 | 四通道 NatureCNN → 256、state Linear → 256、拼接为 512、独立的 actor/critic heads |
 
-B stores RGB as `uint8` and C stores depth as `int16` through rollout. The
-network converts RGB with `/255.0`; C converts depth with `/1024.0` and then
-concatenates the four channels. B and C share the visual/state feature trunk
-between actor and critic, are not asymmetric, and use no pretrained visual
-weights.
+在 rollout 全程，B 以 `uint8` 存储 RGB，C 以 `int16` 存储 depth。网络用
+`/255.0` 转换 RGB；C 用 `/1024.0` 转换 depth，然后拼接四个通道。B 和 C 的
+视觉/state 特征主干在 actor 与 critic 之间共享，不采用非对称（asymmetric）
+结构，也不使用任何预训练视觉权重。
 
-`goal_pos` is a clean three-dimensional task input in B and C. Retaining it is
-deliberate, but it means these experiments are not full real-robot perception:
-they do not require detecting or estimating the goal, nor do they model camera
-calibration, latency, occlusion, or sensor noise.
+在 B 和 C 中，`goal_pos` 是干净的三维任务输入。保留它是有意为之，但这意味着
+这些实验不是完整的真机感知：它们不需要检测或估计目标，也不对标定、延迟、
+遮挡或传感器噪声建模。
 
-## A → B: confounded change
+## A → B：存在混杂因素的变化
 
-A is a privileged state reference. It gives the policy object pose, object and
-goal relative vectors, and a simulator-derived `is_grasped` flag, in addition
-to robot state. Its actor and critic are separate MLPs over the 42D vector.
+A 是 privileged state 参照。它在机器人状态之外，还向 policy 提供物体位姿、
+物体与目标的相对向量，以及由仿真器派生的 `is_grasped` 标志。其 actor 和
+critic 是处理 42 维向量的两个独立 MLP。
 
-B removes those fields and asks a visual encoder to infer task-relevant
-information from RGB while retaining only 28D proprioception/task state. The
-network also changes from separate state MLPs to a shared NatureCNN/state
-fusion trunk with actor and critic heads. Therefore A→B changes at least:
+B 移除这些字段，让视觉编码器从 RGB 推断任务相关信息，只保留 28 维
+proprioception/task state。网络结构也从独立的 state MLP 改为共享的
+NatureCNN/state 融合主干加 actor/critic heads。因此 A→B 至少改变了：
 
-1. information content and observability;
-2. input modality and representation learning burden;
-3. encoder and actor/critic parameterization.
+1. 信息内容与可观测性；
+2. 输入模态与表征学习负担；
+3. 编码器与 actor/critic 参数化。
 
-The A result (final `success_at_end` 100% / 100% / 95%) and B result (15% /
-5% / 20%) document an empirical gap under the frozen runs. They do not isolate
-“vision” as a single causal variable, and they should not be read as a direct
-real-robot transfer estimate.
+A 的结果（最终 `success_at_end` 100% / 100% / 95%）与 B 的结果（15% / 5% / 20%）
+记录了冻结运行下的经验差距。它们没有把“视觉”隔离为单一因果变量，也不应被
+解读为对真机迁移的直接估计。
 
-## B → C: closest-to-single-variable RGB/RGB-D contrast
+## B → C：最接近单变量的 RGB/RGB-D 对照
 
-C keeps B's 28D state, camera resolution, nominal PPO hyperparameters and
-training budget, feature widths, seeds, evaluation seed, and 20-episode final
-evaluation. Depth is the intended primary observation change: three RGB channels
-versus RGB plus one aligned depth channel. The added input channel changes the
-first convolution's parameter count slightly. C's depth is raw `int16`
-millimetres in the observation contract; only the network applies `/1024.0`.
-The nominal PPO settings are aligned, but the target-KL early-stop ordering is
-a known implementation confound: B computes
-`approx_kl` from the minibatch forward pass and checks it before `backward()` and
-`optimizer.step()`, whereas C computes the same pre-step metric, then runs
-`backward()` and `optimizer.step()`, and only afterward computes/checks
-`target_kl_exceeded`. Thus `target_kl=0.1` does not imply identical update
-behavior, and the recorded C metric is not a post-step measurement.
+C 保留了 B 的 28 维 state、相机分辨率、名义 PPO 超参数与训练预算、特征宽度、
+seeds、评估 seed 以及 20 episodes 的最终评估。depth 是预定的主要观测变化：
+三个 RGB 通道，对比 RGB 加一个对齐的 depth 通道。新增的输入通道使第一层卷积的
+参数量略有变化。在观测契约中，C 的 depth 是原始 `int16` 毫米值；只有网络侧
+应用 `/1024.0`。名义 PPO 设置是对齐的，但 target-KL early-stop 的执行顺序是一个
+已知的实现混杂：B 从 minibatch forward 计算 `approx_kl`，并在 `backward()` 和
+`optimizer.step()` 之前检查它；而 C 计算同样的 step 前指标，随后执行
+`backward()` 和 `optimizer.step()`，之后才计算/检查 `target_kl_exceeded`。因此
+`target_kl=0.1` 并不意味着相同的更新行为，且记录的 C 指标不是 step 后的测量。
 
-This is the intended primary depth comparison, but it remains descriptive rather
-than a perfect depth-only control.
+这是预定的主要 depth 对比，但它仍是描述性的，并非完美的 depth-only 对照。
 
-The final results are:
+最终结果如下：
 
-| Metric | B (RGB + state) | C (RGB-D + state) |
+| 指标 | B（RGB + state） | C（RGB-D + state） |
 |---|---:|---:|
-| `success_once` mean ± sample SD | 18.33% ± 5.77 pp | 11.67% ± 5.77 pp |
-| `success_at_end` mean ± sample SD | 13.33% ± 7.64 pp | 8.33% ± 2.89 pp |
-| Mean return ± sample SD | 23.315 ± 0.988 | 23.017 ± 0.325 |
-| Per-seed final `success_at_end` | 15% / 5% / 20% | 10% / 5% / 10% |
+| `success_once` 均值 ± 样本标准差 | 18.33% ± 5.77 pp | 11.67% ± 5.77 pp |
+| `success_at_end` 均值 ± 样本标准差 | 13.33% ± 7.64 pp | 8.33% ± 2.89 pp |
+| 平均 return ± 样本标准差 | 23.315 ± 0.988 | 23.017 ± 0.325 |
+| 各 seed 最终 `success_at_end` | 15% / 5% / 20% | 10% / 5% / 10% |
 
-The supported conclusion is narrow: under the frozen 10M-step PPO protocol,
-adding depth did not produce an observable final-success improvement. This is
-not evidence that depth is harmful in general. A four-channel first layer,
-depth scaling, representation capacity, and finite optimization budget remain
-part of the tested implementation.
+能支持的结论很窄：在冻结的 10M 步 PPO 协议下，加入 depth 没有产生可观察到的
+最终成功率提升。这不是“depth 在一般情况下有害”的证据。四通道第一层、depth
+缩放、表征容量和有限的优化预算都属于被测实现的一部分。
 
-## Interpretation boundaries
+## 解释边界
 
-- A is a privileged-state baseline, not a vision baseline.
-- A→B is not a one-variable ablation; no strict causal attribution is made.
-- B→C is the closest-to-single-variable modality comparison, but it still
-  describes one frozen implementation and budget, including the known target-KL
-  early-stop ordering confound. The ordering does not establish a cause for the
-  observed KL spikes or the B/C performance gap.
-- Three seeds and 20 episodes per seed are insufficient for broad statistical
-  or stability claims. No significance test is reported.
-- `success_once` can exceed `success_at_end` because temporary placement does
-  not guarantee the cube remains placed at the end.
-- Return and success answer different questions: dense shaping can yield a
-  useful return without final success.
-- None of A, B, or C establishes real-robot performance or sim-to-real
-  transfer.
+- A 是 privileged-state baseline，不是视觉 baseline。
+- A→B 不是单变量消融；不做严格因果归因。
+- B→C 是最接近单变量的模态对比，但它描述的仍是一个冻结的实现与预算，
+  包括已知的 target-KL early-stop 顺序混杂。该顺序不构成对观测到的 KL spike
+  或 B/C 性能差距的因果解释。
+- 3 个 seed、每个 seed 20 个 episodes 不足以支撑广泛的统计或稳定性结论。
+  未报告显著性检验。
+- `success_once` 可能高于 `success_at_end`，因为临时放置不保证方块在结束时
+  仍处于放置状态。
+- return 与 success 回答的是不同问题：dense shaping 可以在没有最终成功的
+  情况下给出可用的 return。
+- A、B、C 任何一项都不确立真机性能或 sim-to-real 迁移。
 
-## Open questions
+## 开放问题
 
-1. How much of A's advantage comes from direct object-relative vectors versus
-   the contact flag, and what is the result when each is removed separately?
-2. Can B/C receive a realistically estimated goal instead of clean `goal_pos`
-   while preserving a well-defined task interface?
-3. Does more training, stronger visual augmentation, or a different depth
-   encoding change the B/C relationship without changing the observation
-   fields?
-4. Where do failed episodes break down—approach, grasp, lift, transport, or
-   holding—and do synchronized traces explain the B/C difference?
-5. How do sensor noise, latency, camera pose, occlusion, and calibration alter
-   each contract outside simulation?
+1. A 的优势中有多少来自直接的物体相对向量、有多少来自接触标志？分别单独
+   移除它们会得到什么结果？
+2. B/C 能否在保持良定义任务接口的同时，接收现实估计的目标来替代干净的
+   `goal_pos`？
+3. 更多训练、更强的视觉增强或不同的 depth 编码，能否在不改变观测字段的
+   情况下改变 B/C 关系？
+4. 失败的 episodes 在哪个环节崩溃——接近、抓取、抬起、搬运还是保持——同步
+   轨迹能否解释 B/C 差异？
+5. 在仿真之外，传感器噪声、延迟、相机位姿、遮挡和标定会如何改变各个契约？

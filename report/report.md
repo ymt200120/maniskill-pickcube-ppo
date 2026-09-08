@@ -1,108 +1,75 @@
-# A/B/C study of PPO observation design on ManiSkill PickCube
+# ManiSkill PickCube 上 PPO 观测设计的 A/B/C 研究
 
-**Repository description:** Reproducible ManiSkill PickCube PPO study
-comparing privileged state, RGB + proprioception, and RGB-D + proprioception
-across three training seeds.
+**仓库描述：** 可复现的 ManiSkill PickCube PPO 研究，在三个训练种子上比较特权状态、RGB + 本体感知与 RGB-D + 本体感知。
 
-This report is the current synthesis of Experiments A, B, and C. The previous
-state-only report is retained as
-[`experiment_a_baseline_report.md`](experiment_a_baseline_report.md). All
-results below use the frozen protocol and the final-checkpoint evaluation
-described in [Evaluation Protocol](#evaluation-protocol).
+本报告是实验 A、B、C 的当前综合结果。此前的纯状态报告保留为
+[`experiment_a_baseline_report.md`](experiment_a_baseline_report.md)。以下所有结果均使用[评估协议](#evaluation-protocol)中描述的冻结协议与最终检查点评估。
 
-## Overview
+## 概述
 
-The task is `PickCube-v1`: a Franka Panda must pick up a randomly placed cube,
-move it to a randomly placed goal, and remain sufficiently static at the end of
-the episode. The action is the eight-dimensional
-`pd_joint_delta_pos` interface. The project compares three observation
-contracts without changing the task, reward (`normalized_dense`), or nominal
-training budget:
+任务是 `PickCube-v1`：Franka Panda 必须拿起一个随机放置的立方体，把它移动到随机放置的目标位置，并在回合结束时保持足够静止。动作是八维的
+`pd_joint_delta_pos` 接口。本项目在不变更任务、奖励（`normalized_dense`）或名义训练预算的情况下比较三种观测契约：
 
-- **A — privileged state:** a 42D simulator state, including object geometry
-  and an idealized grasp flag; actor and critic are separate MLPs.
-- **B — RGB + state:** `128×128×3` `uint8` RGB plus a 28D proprioceptive/task
-  vector; privileged object/contact and relative-geometry fields are excluded.
-- **C — RGB-D + state:** B plus `128×128×1` `int16` depth, with RGB and depth
-  fused as a four-channel input to NatureCNN.
+- **A — 特权状态：** 42 维仿真器状态，包括物体几何信息和一个理想化的抓取标志；actor 与 critic 是分离的 MLP。
+- **B — RGB + 状态：** `128×128×3` `uint8` RGB 加上 28 维本体感知/任务向量；排除特权的物体/接触信息与相对几何字段。
+- **C — RGB-D + 状态：** 在 B 的基础上加上 `128×128×1` `int16` 深度图，RGB 与深度融合为 NatureCNN 的四通道输入。
 
-The final `success_at_end` rates by training seed are A `100% / 100% / 95%`, B
-`15% / 5% / 20%`, and C `10% / 5% / 10%`. Across the three seeds, A reaches
-`98.33% ± 2.89` percentage points with return `39.611 ± 0.920`; B reaches
-`13.33% ± 7.64` percentage points with return `23.315 ± 0.988`; C reaches
-`8.33% ± 2.89` percentage points with return `23.017 ± 0.325`.
+按训练种子统计的最终 `success_at_end` 成功率为：A `100% / 100% / 95%`，B
+`15% / 5% / 20%`，C `10% / 5% / 10%`。在三个种子上，A 达到 `98.33% ± 2.89`
+个百分点，回报为 `39.611 ± 0.920`；B 达到 `13.33% ± 7.64` 个百分点，回报为
+`23.315 ± 0.988`；C 达到 `8.33% ± 2.89` 个百分点，回报为 `23.017 ± 0.325`。
 
-These are descriptive outcomes from three training seeds and 20 evaluation
-episodes per final checkpoint. They do not establish a general visual-control
-ranking, statistical significance, or real-robot performance.
+这些是来自三个训练种子、每个最终检查点 20 个评估回合的描述性结果。它们并不建立一般性的视觉控制排名、统计显著性或真实机器人性能结论。
 
-## Research Questions
+## 研究问题
 
-1. How much does the established privileged state baseline achieve under the
-   shared PickCube PPO protocol?
-2. What happens when the policy receives RGB plus proprioception/task state
-   while the simulator object/contact and relative-geometry fields are
-   removed?
-3. Under the aligned nominal 10M-step settings, does adding aligned depth to B
-   produce an observable improvement in final success?
-4. Which interpretation boundaries must remain explicit when comparing A, B,
-   and C?
+1. 既有的特权状态基线在共享的 PickCube PPO 协议下能达到什么水平？
+2. 当策略接收 RGB 加本体感知/任务状态、同时移除仿真器的物体/接触与相对几何字段时，会发生什么？
+3. 在对齐的名义 10M 步设置下，为 B 加入对齐的深度能否在最终成功率上产生可观测的提升？
+4. 在比较 A、B、C 时，必须保持哪些解释边界明确？
 
-The questions are comparative and diagnostic. They are not a claim that the
-three experiments isolate a single causal mechanism.
+这些问题是比较性和诊断性的。它们并不主张这三个实验分离出了单一因果机制。
 
-## Experiment Matrix
+## 实验矩阵
 
-| Experiment | Observation contract | Network | Final `success_at_end` (seeds 0/1/2) | Mean ± sample SD | Mean return ± sample SD |
+| 实验 | 观测契约 | 网络 | 最终 `success_at_end`（种子 0/1/2） | 均值 ± 样本 SD | 平均回报 ± 样本 SD |
 |---|---|---|---:|---:|---:|
-| A | 42D privileged state | Separate actor/critic MLPs | 100% / 100% / 95% | 98.33% ± 2.89 pp | 39.611 ± 0.920 |
-| B | RGB `128×128×3` `uint8` + 28D state | Shared encoder, separate heads | 15% / 5% / 20% | 13.33% ± 7.64 pp | 23.315 ± 0.988 |
-| C | B + depth `128×128×1` `int16` | Same fusion shape, four visual channels | 10% / 5% / 10% | 8.33% ± 2.89 pp | 23.017 ± 0.325 |
+| A | 42 维特权状态 | 分离的 actor/critic MLP | 100% / 100% / 95% | 98.33% ± 2.89 pp | 39.611 ± 0.920 |
+| B | RGB `128×128×3` `uint8` + 28 维状态 | 共享编码器、分离的头 | 15% / 5% / 20% | 13.33% ± 7.64 pp | 23.315 ± 0.988 |
+| C | B + 深度 `128×128×1` `int16` | 相同融合形状、四个视觉通道 | 10% / 5% / 10% | 8.33% ± 2.89 pp | 23.017 ± 0.325 |
 
-`success_once` is also reported because a cube can satisfy the success
-condition transiently and then fail to remain in place. Its cross-seed means
-are B `18.33% ± 5.77 pp` and C `11.67% ± 5.77 pp`.
+之所以同时报告 `success_once`，是因为立方体可能瞬时满足成功条件随后未能保持到位。其跨种子均值为 B `18.33% ± 5.77 pp`、C `11.67% ± 5.77 pp`。
 
-## Shared PPO Protocol
+## 共享 PPO 协议
 
-All three formal experiments use the same task and nominal PPO schedule:
+三个正式实验均使用相同的任务和名义 PPO 调度：
 
-| Setting | Frozen value |
+| 设置 | 冻结值 |
 |---|---|
-| Environment | `PickCube-v1` |
-| Reward / control | `normalized_dense` / `pd_joint_delta_pos` |
-| Parallel environments | 1024 |
-| Rollout length | 50 steps per environment |
-| Rollout batch | 51,200 transitions (`1024 × 50`) |
-| Minibatches | 32 of 1,600 transitions |
-| Update epochs | 8 |
-| Learning rate | `3e-4` |
-| Discount / GAE | `gamma=0.8`, `lambda=0.9` |
+| 环境 | `PickCube-v1` |
+| 奖励 / 控制 | `normalized_dense` / `pd_joint_delta_pos` |
+| 并行环境数 | 1024 |
+| Rollout 长度 | 每个环境 50 步 |
+| Rollout 批量 | 51,200 条转移（`1024 × 50`） |
+| Minibatch 数 | 32 个，每个 1,600 条转移 |
+| 更新轮数 | 8 |
+| 学习率 | `3e-4` |
+| 折扣 / GAE | `gamma=0.8`, `lambda=0.9` |
 | PPO clip / target KL | `0.2` / `0.1` |
-| Requested / actual steps | 10,000,000 / 9,984,000 per seed |
-| Training seeds | 0, 1, 2 |
+| 请求 / 实际步数 | 每种子 10,000,000 / 9,984,000 |
+| 训练种子 | 0, 1, 2 |
 
-The actual count is 195 rollout iterations: `195 × 51,200 = 9,984,000`.
-Other frozen details include normalized advantages, Adam, value coefficient
-0.5, entropy coefficient 0, maximum gradient norm 0.5, and no learning-rate
-annealing. The experiment-specific runners and manifests are the executable
-source of truth for the full contract.
+实际计数为 195 次 rollout 迭代：`195 × 51,200 = 9,984,000`。其他冻结细节包括优势归一化、Adam、价值系数 0.5、熵系数 0、最大梯度范数 0.5，以及不进行学习率退火。各实验专属的运行脚本与清单是完整契约的可执行事实来源。
 
-The `target_kl=0.1` entry is nominally shared, but the B/C early-stop ordering
-is not identical. B computes `approx_kl` from the minibatch forward pass and
-checks it before `backward()` and `optimizer.step()`; C computes the same
-pre-step metric, then performs `backward()` and `optimizer.step()`, and only
-afterward computes/checks `target_kl_exceeded`. The logged C `approx_kl` is
-therefore not a post-step measurement. This is a known implementation confound
-for interpreting the B→C comparison.
+`target_kl=0.1` 这一项名义上共享，但 B/C 的早停顺序并不相同。B 从 minibatch 前向传播计算 `approx_kl`，并在 `backward()` 与 `optimizer.step()` 之前检查它；C 计算同样的步前指标，然后执行 `backward()` 与 `optimizer.step()`，之后才计算/检查 `target_kl_exceeded`。因此日志中 C 的 `approx_kl` 并非步后测量。这是解释 B→C 比较时的一个已知实现混杂因素。
 
-## Observation Design
+## 观测设计
 
-### Experiment A: privileged state
+### 实验 A：特权状态
 
-A receives a 42D state vector:
+A 接收 42 维状态向量：
 
-| Field | Dimensions |
+| 字段 | 维度 |
 |---|---:|
 | `qpos` | 9 |
 | `qvel` | 9 |
@@ -113,34 +80,21 @@ A receives a 42D state vector:
 | `tcp_to_obj_pos` | 3 |
 | `obj_to_goal_pos` | 3 |
 
-The object pose, object-relative vectors, and simulator-derived grasp flag are
-privileged or perception-dependent information. A is therefore a useful
-state-based upper reference for this task, not a camera-only baseline.
+物体位姿、相对物体的向量以及仿真器导出的抓取标志属于特权或依赖感知的信息。因此 A 是本任务上有用的基于状态的上界参考，而不是纯相机基线。
 
-### Experiments B and C: visual input plus 28D state
+### 实验 B 和 C：视觉输入加 28 维状态
 
-B retains exactly `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3) = 28`
-`float32` values and adds base-camera RGB with shape `128×128×3`, NHWC,
-`uint8`. C keeps that contract and adds aligned base-camera depth with shape
-`128×128×1`, NHWC, `int16` millimetres. Both B and C exclude
-`is_grasped`, `obj_pose`, `tcp_to_obj_pos`, and `obj_to_goal_pos` from the
-policy observation.
+B 恰好保留 `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3) = 28` 个 `float32` 值，并加上形状为 `128×128×3`、NHWC、`uint8` 的基座相机 RGB。C 保持该契约，并加上形状为 `128×128×1`、NHWC、`int16`（毫米）的对齐基座相机深度。B 与 C 均在策略观测中排除 `is_grasped`、`obj_pose`、`tcp_to_obj_pos` 和 `obj_to_goal_pos`。
 
-For B, RGB is converted to float and divided by 255 only in the network
-forward pass. For C, RGB is divided by 255 and depth is converted to float and
-divided by 1024 only immediately before four-channel concatenation. Rollout
-storage retains the declared `uint8` and `int16` dtypes.
+对于 B，RGB 仅在网络前向传播中转换为浮点并除以 255。对于 C，RGB 除以 255，深度转换为浮点并除以 1024，且仅在四通道拼接之前立即进行。Rollout 存储保留声明的 `uint8` 和 `int16` dtype。
 
-`goal_pos` is intentionally retained as a clean three-dimensional task input.
-Consequently, B and C test a restricted visual/proprioceptive contract; they
-are not full real-robot perception experiments in which the goal must also be
-detected or estimated.
+`goal_pos` 被有意保留为干净的三维任务输入。因此，B 和 C 检验的是受限的视觉/本体感知契约；它们并非目标也需要被检测或估计的完整真机感知实验。
 
-## Network Architecture
+## 网络架构
 
-### A: separate state MLPs
+### A：分离的状态 MLP
 
-A uses the official state baseline with separate actor and critic networks:
+A 使用官方状态基线，actor 与 critic 网络相互分离：
 
 ```text
 42D state → Linear(256) + Tanh → Linear(256) + Tanh
@@ -149,13 +103,11 @@ A uses the official state baseline with separate actor and critic networks:
           → Linear(256) + Tanh → critic value (1D)
 ```
 
-The actor samples an 8D Gaussian during training and uses its mean for
-deterministic evaluation.
+训练时 actor 采样 8 维高斯分布，确定性评估时使用其均值。
 
-### B and C: shared visual/state encoder
+### B 和 C：共享的视觉/状态编码器
 
-B and C use one feature encoder shared by actor and critic, followed by
-separate 512-unit heads:
+B 和 C 使用一个由 actor 和 critic 共享的特征编码器，后接分离的 512 单元头：
 
 ```text
 RGB (B) or RGB + depth (C) → NatureCNN → 256D ┐
@@ -164,127 +116,86 @@ RGB (B) or RGB + depth (C) → NatureCNN → 256D ┐
                                                    └→ critic head → 1D
 ```
 
-The visual and state branches are shared between actor and critic; the heads
-are not asymmetric. Neither B nor C uses pretrained visual weights.
+视觉分支与状态分支在 actor 和 critic 之间共享；头部并非非对称。B 和 C 均不使用预训练视觉权重。
 
-## Evaluation Protocol
+<a id="evaluation-protocol"></a>
 
-Only the final checkpoint for each training seed is used for the primary A/B/C
-comparison. Each checkpoint is evaluated with evaluation seed 0, one
-environment, deterministic actions, video disabled, and exactly 20 completed
-episodes. The reported mean and sample standard deviation are computed over
-the three training-seed values; they are not episode-level confidence
-intervals.
+## 评估协议
 
-The two success measures are:
+主要 A/B/C 比较仅使用每个训练种子的最终检查点。每个检查点以评估种子 0、单个环境、确定性动作、禁用视频以及恰好 20 个完成的回合进行评估。所报告的均值和样本标准差在三个训练种子值上计算；它们不是回合级置信区间。
 
-- `success_once`: the environment's success condition was met at least once
-  during the episode;
-- `success_at_end`: the condition still held at the final episode step.
+两个成功指标是：
 
-The condition is not a visual overlap heuristic: the cube must be within the
-task's three-dimensional tolerance and the robot must satisfy the static
-criterion. Return is the episode sum of normalized dense reward.
+- `success_once`：环境成功条件在回合期间至少被满足一次；
+- `success_at_end`：该条件在回合最后一步仍然成立。
 
-## Results
+该条件不是视觉重叠启发式：立方体必须位于任务的三维容差之内，且机器人必须满足静止判据。回报是归一化稠密奖励的回合总和。
 
-### A — privileged state
+## 结果
 
-| Training seed | `success_once` | `success_at_end` | Episodes successful at end | Mean return |
+### A — 特权状态
+
+| 训练种子 | `success_once` | `success_at_end` | 回合结束时成功的回合数 | 平均回报 |
 |---:|---:|---:|---:|---:|
 | 0 | 100% | 100% | 20/20 | 40.173 |
 | 1 | 100% | 100% | 20/20 | 40.109 |
 | 2 | 95% | 95% | 19/20 | 38.549 |
-| Mean | 98.33% | 98.33% | 59/60 | 39.611 |
-| Sample SD | 2.89 pp | 2.89 pp | — | 0.920 |
+| 均值 | 98.33% | 98.33% | 59/60 | 39.611 |
+| 样本 SD | 2.89 pp | 2.89 pp | — | 0.920 |
 
-### B — RGB + state
+### B — RGB + 状态
 
-| Training seed | `success_once` | `success_at_end` | Episodes successful at end | Mean return |
+| 训练种子 | `success_once` | `success_at_end` | 回合结束时成功的回合数 | 平均回报 |
 |---:|---:|---:|---:|---:|
 | 0 | 15% | 15% | 3/20 | 23.764 |
 | 1 | 15% | 5% | 1/20 | 22.182 |
 | 2 | 25% | 20% | 4/20 | 23.999 |
-| Mean | 18.33% | 13.33% | 8/60 | 23.315 |
-| Sample SD | 5.77 pp | 7.64 pp | — | 0.988 |
+| 均值 | 18.33% | 13.33% | 8/60 | 23.315 |
+| 样本 SD | 5.77 pp | 7.64 pp | — | 0.988 |
 
-For B, the acceptance record names summary CSV SHA-256
-`061ec0ec17a363878556f7b5f2c3510d3595632b19eb6535cdce7b3ad5bf8117`,
-whereas the current tracked CSV has SHA-256
-`4ffcbd0660ba09cbf5988ebcb5b22eddc89f7f886a2205c8512a3a44172105bf`.
-This documentation does not modify either the acceptance record or the CSV.
-The raw evaluator JSON files are the canonical samples, and the current CSV's
-values can be reproduced consistently from those arrays.
+对于 B，验收记录中记载的摘要 CSV SHA-256 为
+`061ec0ec17a363878556f7b5f2c3510d3595632b19eb6535cdce7b3ad5bf8117`，
+而当前跟踪的 CSV 的 SHA-256 为
+`4ffcbd0660ba09cbf5988ebcb5b22eddc89f7f886a2205c8512a3a44172105bf`。
+本文档不修改验收记录或 CSV。原始评估器 JSON 文件是规范样本，当前 CSV
+的值可以从这些数组一致地复现。
 
-### C — RGB-D + state
+### C — RGB-D + 状态
 
-| Training seed | `success_once` | `success_at_end` | Episodes successful at end | Mean return |
+| 训练种子 | `success_once` | `success_at_end` | 回合结束时成功的回合数 | 平均回报 |
 |---:|---:|---:|---:|---:|
 | 0 | 15% | 10% | 2/20 | 23.224 |
 | 1 | 5% | 5% | 1/20 | 22.643 |
 | 2 | 15% | 10% | 2/20 | 23.184 |
-| Mean | 11.67% | 8.33% | 5/60 | 23.017 |
-| Sample SD | 5.77 pp | 2.89 pp | — | 0.325 |
+| 均值 | 11.67% | 8.33% | 5/60 | 23.017 |
+| 样本 SD | 5.77 pp | 2.89 pp | — | 0.325 |
 
-Under this frozen 10M-step protocol, adding depth to B did not produce an
-observable improvement in final `success_at_end`: C's mean was lower than B's
-(`8.33%` versus `13.33%`). This is the result of this run, not evidence that
-depth is generally harmful or that RGB-D control cannot work.
+在该冻结的 10M 步协议下，为 B 加入深度并未在最终 `success_at_end`
+上产生可观测的提升：C 的均值低于 B（`8.33%` 对 `13.33%`）。这是本次运行的结果，并不证明深度通常有害或 RGB-D 控制不可行。
 
-## Interpretation
+## 解释
 
-The A result confirms that the task and PPO pipeline can reach high final
-success when the policy receives a privileged 42D simulator state. The large
-drop from A to B is compatible with the removal of object/contact geometry and
-the increased visual representation burden, but A→B changes several things at
-once: the observation contract, input modality, encoder architecture, and
-actor/critic parameterization. It is therefore not a single-variable causal
-comparison.
+A 的结果证实，当策略接收到特权的 42 维仿真器状态时，任务和 PPO 流水线可以达到很高的最终成功率。从 A 到 B 的大幅下降与移除物体/接触几何信息以及视觉表征负担的增加相容，但 A→B 同时改变了多件事：观测契约、输入模态、编码器架构以及 actor/critic 参数化。因此这不是单变量因果比较。
 
-B→C is the closer contrast because depth is the intended primary observation
-change from B's RGB + state contract, while nominal PPO settings, feature
-widths, seeds, and evaluation procedure are aligned. Even here, the first
-convolution receives four instead of three channels (and therefore has a
-slightly different parameter count), while depth has its own normalization;
-the supported statement is limited to the observed final-checkpoint outcome
-under the frozen protocol. The target-KL early-stop ordering noted above is
-another known confound: it does not establish that the ordering caused the
-recorded KL spikes or the B/C performance gap. Thus B→C remains descriptive,
-not a perfect depth-only control.
+B→C 是更接近的对比，因为深度是从 B 的 RGB + 状态契约出发的主要预期观测变更，而名义 PPO 设置、特征宽度、种子和评估流程均已对齐。即便如此，第一个卷积接收四个而非三个通道（因此参数量略有不同），且深度有自己的归一化；所支持的陈述仅限于冻结协议下观测到的最终检查点结果。上文提到的 target-KL 早停顺序是另一个已知混杂因素：它并不能证明该顺序导致了记录到的 KL 尖峰或 B/C 性能差距。因此 B→C 仍是描述性的，并非完美的纯深度对照。
 
-The result does not support a claim about broader stability, significance,
-sample efficiency, or generalization. Three seeds and 20 episodes per seed are
-useful for a reproducibility check but small for those claims. The lower C
-success is not classified as a technical failure: its contract, training
-completion, evaluation count, and summaries passed their acceptance checks.
+该结果不支持关于更广泛稳定性、显著性、样本效率或泛化能力的论断。三个种子和每种子 20 个回合足以做复现性检查，但对上述论断而言样本过小。C 的较低成功率不被归类为技术失败：其契约、训练完成情况、评估数量和汇总均通过了各自的验收检查。
 
-## Limitations
+## 局限性
 
-- A contains simulator-derived object pose, relative vectors, and grasp
-  information; it is not directly comparable to a deployable camera policy.
-- B and C receive `goal_pos` cleanly. They do not solve goal detection,
-  calibration, occlusion, or sim-to-real transfer.
-- A→B is confounded by observation and architecture changes; no strict causal
-  effect is assigned to “vision” from that contrast.
-- B/C share nominal `target_kl=0.1` but differ in target-KL early-stop ordering;
-  the logged C `approx_kl` is measured before its optimizer step. No causal
-  claim is made that this ordering caused the KL spikes or the B/C performance
-  gap.
-- B and C use one frozen 10M-step budget. A different budget, camera, depth
-  encoding, augmentation, or visual backbone could change the outcome.
-- Three training seeds and 20 final episodes per seed do not justify broad
-  statistical or stability claims. No significance test is reported.
-- `success_once` and `success_at_end` are sparse episode-level summaries; they
-  do not localize failures to approach, grasp, transport, or holding.
-- No claim is made about real robots, other ManiSkill tasks, or policies with
-  different action/control interfaces.
+- A 包含仿真器导出的物体位姿、相对向量和抓取信息；它不能与可部署的相机策略直接比较。
+- B 和 C 以干净形式接收 `goal_pos`。它们不解决目标检测、标定、遮挡或 sim-to-real 迁移问题。
+- A→B 受观测与架构变更混杂；不能从该对比中为“视觉”分配严格的因果效应。
+- B/C 名义上共享 `target_kl=0.1`，但 target-KL 早停顺序不同；日志中 C 的 `approx_kl` 在其优化器步之前测量。不作该顺序导致了 KL 尖峰或 B/C 性能差距的因果论断。
+- B 和 C 使用单一冻结的 10M 步预算。不同的预算、相机、深度编码、增广或视觉骨干都可能改变结果。
+- 三个训练种子和每种子 20 个最终回合不足以支持广泛的统计或稳定性论断。未报告显著性检验。
+- `success_once` 和 `success_at_end` 是稀疏的回合级汇总；它们不能把失败定位到接近、抓取、搬运或保持阶段。
+- 不对真实机器人、其他 ManiSkill 任务或具有不同动作/控制接口的策略作出论断。
 
-## Reproducibility
+## 可复现性
 
-The intended source checkout is `source_code/ManiSkill-main`. The repository
-records upstream ManiSkill commit
-`42b68244c1497cef889b04c4f4a78aa01c927f4e`; formal B/C manifests additionally
-verify the source files by SHA-256 before import. Install the checkout with:
+预期源码检出为 `source_code/ManiSkill-main`。仓库记录了上游 ManiSkill 提交
+`42b68244c1497cef889b04c4f4a78aa01c927f4e`；正式 B/C 清单在导入前还会以 SHA-256 校验源文件。使用以下命令安装该检出：
 
 ```bash
 git clone https://github.com/haosulab/ManiSkill.git source_code/ManiSkill-main
@@ -293,8 +204,7 @@ python -m pip install -e source_code/ManiSkill-main
 export MANISKILL_REPO="$PWD/source_code/ManiSkill-main"
 ```
 
-Run the environment check before any training. Use the smoke commands in the
-root README only as pipeline checks. The formal commands are:
+任何训练之前先运行环境检查。根 README 中的冒烟命令仅用作流水线检查。正式命令为：
 
 ```bash
 MANISKILL_REPO="$PWD/source_code/ManiSkill-main" bash scripts/run_multiseed.sh 0 1 2
@@ -302,33 +212,23 @@ MANISKILL_REPO="$PWD/source_code/ManiSkill-main" bash scripts/run_experiment_b.s
 MANISKILL_REPO="$PWD/source_code/ManiSkill-main" bash scripts/run_experiment_c.sh
 ```
 
-The A artifact migration is:
+A 的工件迁移如下：
 
-| Historical path | Current path |
+| 历史路径 | 当前路径 |
 |---|---|
 | `results/curves/` | `results/experiment_a/curves/` |
 | `results/logs/` | `results/experiment_a/logs/` |
 | `results/tables/` | `results/experiment_a/tables/` |
 | `results/traces/` | `results/experiment_a/traces/` |
 | `results/videos/` | `results/experiment_a/videos/` |
-| `report/report.md` (historical A report) | `report/experiment_a_baseline_report.md` |
+| `report/report.md`（历史 A 报告） | `report/experiment_a_baseline_report.md` |
 
-The historical report was retained separately and only its A artifact links
-were repaired. The machine-readable B and C raw JSONs, summary CSVs, logs, and
-acceptance records remain under their experiment-specific directories.
+历史报告被单独保留，仅修复了其 A 工件链接。B 和 C 的机器可读原始 JSON、摘要 CSV、日志和验收记录仍保留在各实验专属目录下。
 
-## Next Steps
+## 后续步骤
 
-1. Keep the observation interface fixed and collect more training seeds and
-   evaluation episodes before making stability or significance claims.
-2. Diagnose failed B/C episodes with synchronized RGB/depth, action, grasp
-   proxy, cube pose, goal distance, and static-condition traces.
-3. Define a clean goal-observation variant so that `goal_pos` is estimated
-   under an explicit perception contract rather than handed in as a clean
-   coordinate.
-4. For a controlled architecture study, hold the observation contract fixed
-   while varying depth, normalization, augmentation, or encoder capacity one
-   factor at a time.
-5. Treat real-robot transfer as a separate study with sensor noise, latency,
-   calibration, safety limits, and an explicitly measurable observation
-   contract.
+1. 保持观测接口不变，收集更多训练种子和评估回合，然后再作稳定性或显著性论断。
+2. 利用同步的 RGB/深度、动作、抓取代理、立方体位姿、目标距离和静止条件轨迹诊断失败的 B/C 回合。
+3. 定义干净的目标观测变体，使 `goal_pos` 在显式感知契约下被估计，而不是作为干净坐标直接给出。
+4. 若进行受控架构研究，保持观测契约不变，每次只改变深度、归一化、增广或编码器容量中的一个因素。
+5. 将真机迁移作为独立研究处理，需考虑传感器噪声、延迟、标定、安全限制以及显式可测的观测契约。
