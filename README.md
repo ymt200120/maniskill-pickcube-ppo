@@ -85,6 +85,10 @@ review/ppo_review.html         # 交互式 PPO 审阅材料
 
 A 实验产物的迁移是有意进行的：旧基线输出现在位于 `results/experiment_a/` 下，避免与 B 或 C 混淆。历史报告保留在 [`report/experiment_a_baseline_report.md`](report/experiment_a_baseline_report.md)；新的综合报告是 [`report/report.md`](report/report.md)，聚焦比较说明见 [`notes/08_abc_comparison.md`](notes/08_abc_comparison.md)。
 
+**冻结后续研究：**[`notes/10_experiment_c_klfix.md`](notes/10_experiment_c_klfix.md)
+记录了已完成的 C-KLFix 研究及其独立的
+[`技术验收`](results/experiment_c_klfix/EXPERIMENT_C_KLFIX_ACCEPTANCE.md)。
+
 ## 观测边界
 
 实验 A 接收模拟器的 42D 状态，其中包括 `is_grasped`、`obj_pose`、`tcp_to_obj_pos` 和 `obj_to_goal_pos`；因此它是一个特权状态基线。实验 B 和 C 除视觉输入外，仅保留 28D 的 `qpos(9) + qvel(9) + tcp_pose(7) + goal_pos(3)`。因此，B 和 C 移除了物体/接触字段以及相对几何字段，但 `goal_pos` 仍然是干净的任务输入，而不是完整的真实机器人感知问题。C 增加了深度，并在其四通道 NatureCNN 内将 RGB 除以 255、深度除以 1024 进行归一化。

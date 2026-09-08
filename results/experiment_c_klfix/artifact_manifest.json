@@ -1,0 +1,3439 @@
+{
+  "analysis": {
+    "actual_timesteps": 9984000,
+    "batch_size": 51200,
+    "event_tag": "losses/approx_kl",
+    "expected_update_steps": [
+      51200,
+      102400,
+      153600,
+      204800,
+      256000,
+      307200,
+      358400,
+      409600,
+      460800,
+      512000,
+      563200,
+      614400,
+      665600,
+      716800,
+      768000,
+      819200,
+      870400,
+      921600,
+      972800,
+      1024000,
+      1075200,
+      1126400,
+      1177600,
+      1228800,
+      1280000,
+      1331200,
+      1382400,
+      1433600,
+      1484800,
+      1536000,
+      1587200,
+      1638400,
+      1689600,
+      1740800,
+      1792000,
+      1843200,
+      1894400,
+      1945600,
+      1996800,
+      2048000,
+      2099200,
+      2150400,
+      2201600,
+      2252800,
+      2304000,
+      2355200,
+      2406400,
+      2457600,
+      2508800,
+      2560000,
+      2611200,
+      2662400,
+      2713600,
+      2764800,
+      2816000,
+      2867200,
+      2918400,
+      2969600,
+      3020800,
+      3072000,
+      3123200,
+      3174400,
+      3225600,
+      3276800,
+      3328000,
+      3379200,
+      3430400,
+      3481600,
+      3532800,
+      3584000,
+      3635200,
+      3686400,
+      3737600,
+      3788800,
+      3840000,
+      3891200,
+      3942400,
+      3993600,
+      4044800,
+      4096000,
+      4147200,
+      4198400,
+      4249600,
+      4300800,
+      4352000,
+      4403200,
+      4454400,
+      4505600,
+      4556800,
+      4608000,
+      4659200,
+      4710400,
+      4761600,
+      4812800,
+      4864000,
+      4915200,
+      4966400,
+      5017600,
+      5068800,
+      5120000,
+      5171200,
+      5222400,
+      5273600,
+      5324800,
+      5376000,
+      5427200,
+      5478400,
+      5529600,
+      5580800,
+      5632000,
+      5683200,
+      5734400,
+      5785600,
+      5836800,
+      5888000,
+      5939200,
+      5990400,
+      6041600,
+      6092800,
+      6144000,
+      6195200,
+      6246400,
+      6297600,
+      6348800,
+      6400000,
+      6451200,
+      6502400,
+      6553600,
+      6604800,
+      6656000,
+      6707200,
+      6758400,
+      6809600,
+      6860800,
+      6912000,
+      6963200,
+      7014400,
+      7065600,
+      7116800,
+      7168000,
+      7219200,
+      7270400,
+      7321600,
+      7372800,
+      7424000,
+      7475200,
+      7526400,
+      7577600,
+      7628800,
+      7680000,
+      7731200,
+      7782400,
+      7833600,
+      7884800,
+      7936000,
+      7987200,
+      8038400,
+      8089600,
+      8140800,
+      8192000,
+      8243200,
+      8294400,
+      8345600,
+      8396800,
+      8448000,
+      8499200,
+      8550400,
+      8601600,
+      8652800,
+      8704000,
+      8755200,
+      8806400,
+      8857600,
+      8908800,
+      8960000,
+      9011200,
+      9062400,
+      9113600,
+      9164800,
+      9216000,
+      9267200,
+      9318400,
+      9369600,
+      9420800,
+      9472000,
+      9523200,
+      9574400,
+      9625600,
+      9676800,
+      9728000,
+      9779200,
+      9830400,
+      9881600,
+      9932800,
+      9984000
+    ],
+    "git_commit": "c02f80c3f2a34b5bb46a9c84819a6a9d16384f49",
+    "num_iterations": 195,
+    "pooled_point_count": 585,
+    "root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer",
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "target_kl": 0.1,
+    "threshold_semantics": {
+      "B": "inferred terminal approx_kl > target_kl; stop/update fields unavailable",
+      "C": "inferred terminal approx_kl > target_kl; stop/update fields unavailable",
+      "C-KLFix": "direct diagnostic trigger; updates count real optimizer steps"
+    }
+  },
+  "artifacts": {
+    "B/evaluation/seed0.json": {
+      "bytes": 3949,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_b/evaluations/seed0.json",
+      "sha256": "5db116fd62cc3974fe78f28bf2fad62ecf6bffa162a5f51696fd02e37580930b"
+    },
+    "B/evaluation/seed1.json": {
+      "bytes": 3941,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_b/evaluations/seed1.json",
+      "sha256": "346aa631931fc671fc33c724dac95ecb8be7bbe094e80cca72fa0110df3c38d3"
+    },
+    "B/evaluation/seed2.json": {
+      "bytes": 3911,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_b/evaluations/seed2.json",
+      "sha256": "bd3783e96faa8d1fbbe604430eeebb3edf04d138cc0ead4a6714812f9dd73ebd"
+    },
+    "B/seed0/events.out.tfevents.1788540796.Kydio.28288.0": {
+      "bytes": 1799892,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s0_1024envs_10m/events.out.tfevents.1788540796.Kydio.28288.0",
+      "sha256": "ed184f811877e7afebff1ec91804e06f64b7301702af615d8477c64f296767dd"
+    },
+    "B/seed0/final_ckpt.pt": {
+      "bytes": 11898997,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s0_1024envs_10m/final_ckpt.pt",
+      "sha256": "920c5db375d044a25ff2d9f9b693c3720aeb035acb9c3b90eb42d3741c3d7a53"
+    },
+    "B/seed0/run_config.json": {
+      "bytes": 6345,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s0_1024envs_10m/run_config.json",
+      "sha256": "608e756c940377457b99876e3c51c13070d9bd9259928f18f7a27d02bb9bf9f0"
+    },
+    "B/seed1/events.out.tfevents.1788548067.Kydio.74687.0": {
+      "bytes": 1836653,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/events.out.tfevents.1788548067.Kydio.74687.0",
+      "sha256": "672ae619a75b16f34bedb9a60a72b34c88f59e84ef1f09c6201794aedcb1e277"
+    },
+    "B/seed1/final_ckpt.pt": {
+      "bytes": 11898997,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/final_ckpt.pt",
+      "sha256": "a89f7a7e86d5f144e3e2867f147b143bda3a12273e597c256a3082c88e574af2"
+    },
+    "B/seed1/run_config.json": {
+      "bytes": 6334,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m/run_config.json",
+      "sha256": "939b5f649c450e54d3528435fc72ac94780feb7a89289497ccc1897edac712b5"
+    },
+    "B/seed2/events.out.tfevents.1788550566.Kydio.91049.0": {
+      "bytes": 1794418,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s2_1024envs_10m/events.out.tfevents.1788550566.Kydio.91049.0",
+      "sha256": "709a70a5b023e9fb8124eb43be84c35f2b7f86d9faf3911ecea4e72f6ced18cd"
+    },
+    "B/seed2/final_ckpt.pt": {
+      "bytes": 11898997,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s2_1024envs_10m/final_ckpt.pt",
+      "sha256": "be8eaf1e9d530673dbbf3728b3557b88dacf528729e83aa82ed705409cb6d53a"
+    },
+    "B/seed2/run_config.json": {
+      "bytes": 6334,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s2_1024envs_10m/run_config.json",
+      "sha256": "27a56e3667439fbd2ad640988d7e1b1ac5098ef76549265de006e9e85b07f98b"
+    },
+    "B/summary": {
+      "bytes": 545,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_b/pickcube_experiment_b_summary.csv",
+      "sha256": "4ffcbd0660ba09cbf5988ebcb5b22eddc89f7f886a2205c8512a3a44172105bf"
+    },
+    "C-KLFix/evaluation/seed0.json": {
+      "bytes": 4719,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/evaluations/seed0.json",
+      "sha256": "51f274b382acafd7dbd66a425fbcc4ae2a787449eecb742e58061a3619f3b402"
+    },
+    "C-KLFix/evaluation/seed1.json": {
+      "bytes": 4728,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/evaluations/seed1.json",
+      "sha256": "a8325a3a4188f99916b100ab3d6457f52bc2ca9e2c6ce1c11f40e2927e220001"
+    },
+    "C-KLFix/evaluation/seed2.json": {
+      "bytes": 4726,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/evaluations/seed2.json",
+      "sha256": "c99e0ae5a0bd3347e85cba3a489bf7cf550f9fb2db3f6eff82b6948140b99545"
+    },
+    "C-KLFix/seed0/events.out.tfevents.1788846416.Kydio.69574.0": {
+      "bytes": 1798097,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/events.out.tfevents.1788846416.Kydio.69574.0",
+      "sha256": "f51347be31579c29b0f78b2311a51ce4b5c94bb87fe9a6eec1326ce0ed5642e6"
+    },
+    "C-KLFix/seed0/final_ckpt.pt": {
+      "bytes": 11905578,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/final_ckpt.pt",
+      "sha256": "00bd56560d24f3255f717b032bc32e2f59f987f1a76ae6b7a1d119c6a499a0a0"
+    },
+    "C-KLFix/seed0/final_ckpt.pt.state.pt": {
+      "bytes": 47645568,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/final_ckpt.pt.state.pt",
+      "sha256": "ec532f7717bed24aaaad0ebfe2b5646b10279d276853ce164a99d50c87c46551"
+    },
+    "C-KLFix/seed0/kl_diagnostics.jsonl": {
+      "bytes": 181222,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/kl_diagnostics.jsonl",
+      "sha256": "72142935510f0bd00a6ebf9dbc30a65492349dac28144567298a22fd6e7f291d"
+    },
+    "C-KLFix/seed0/run_config.json": {
+      "bytes": 8174,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/run_config.json",
+      "sha256": "04e1e2e5c0e8218293d05cac50c2525b95ad55682e4b639d69d967ed8c4f9561"
+    },
+    "C-KLFix/seed0/training_state.pt": {
+      "bytes": 47645568,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/training_state.pt",
+      "sha256": "625827080ec85e5931977d4501ea2c0c1e6c32a160b4485516f3a49d4b615e91"
+    },
+    "C-KLFix/seed1/events.out.tfevents.1788849028.Kydio.96784.0": {
+      "bytes": 1764061,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/events.out.tfevents.1788849028.Kydio.96784.0",
+      "sha256": "8a380be7aa3c170fda0ac4ebde81d4240e5d0a1ab2f5644045d835537934cf8e"
+    },
+    "C-KLFix/seed1/final_ckpt.pt": {
+      "bytes": 11905578,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/final_ckpt.pt",
+      "sha256": "70d2c1da4f59dddbbb3a1fc9997bd3e26cf7ad5eb7b3543887f510f552bc347b"
+    },
+    "C-KLFix/seed1/final_ckpt.pt.state.pt": {
+      "bytes": 47645568,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/final_ckpt.pt.state.pt",
+      "sha256": "d3f4d55404575985709bd6a7a683d56a0b41fa150f8777a2b244023187e13b80"
+    },
+    "C-KLFix/seed1/kl_diagnostics.jsonl": {
+      "bytes": 181168,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/kl_diagnostics.jsonl",
+      "sha256": "f06d78cfe60e8dd339e82979fda17b075f3b6c3a24bc7acb95a65b7f437cf062"
+    },
+    "C-KLFix/seed1/run_config.json": {
+      "bytes": 8172,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/run_config.json",
+      "sha256": "46aa734f2cd2b4b86ff2cd973763555c6030dfd5d8ecf331450cf56f71d20ad2"
+    },
+    "C-KLFix/seed1/training_state.pt": {
+      "bytes": 47645568,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/training_state.pt",
+      "sha256": "10940e524c5215bdfebaaaa423a71d97dfd3006013a0eab93ec175bac20ca1fd"
+    },
+    "C-KLFix/seed2/events.out.tfevents.1788851536.Kydio.112644.0": {
+      "bytes": 1808613,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/events.out.tfevents.1788851536.Kydio.112644.0",
+      "sha256": "b2ccd8483bc94514f6bb9921ae48608e463fb3bc4b054b3ea6a571e32e0d6ce8"
+    },
+    "C-KLFix/seed2/final_ckpt.pt": {
+      "bytes": 11905578,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/final_ckpt.pt",
+      "sha256": "661c36061f251168b191e8a97f96d12c15d2b2600a49b48bc4a011e131af2645"
+    },
+    "C-KLFix/seed2/final_ckpt.pt.state.pt": {
+      "bytes": 47645632,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/final_ckpt.pt.state.pt",
+      "sha256": "8365085062a199a7ebb3579fbaba417c10c0a6d9a75cfa0ba2c9c6fa3e4f3ede"
+    },
+    "C-KLFix/seed2/kl_diagnostics.jsonl": {
+      "bytes": 181141,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/kl_diagnostics.jsonl",
+      "sha256": "37a5ac8f128d28f0ef1a6614902df2948206ebd404fd043c2ba62c2f992a7ee3"
+    },
+    "C-KLFix/seed2/run_config.json": {
+      "bytes": 8174,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/run_config.json",
+      "sha256": "d0eec4d16611da668d38eb885f3ce48b1664cfa77efab907e9e3df33d388fae9"
+    },
+    "C-KLFix/seed2/training_state.pt": {
+      "bytes": 47645632,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/training_state.pt",
+      "sha256": "e47ef225670464b34586541a00f8764f9c7d3552c07c7989026f612c0597e494"
+    },
+    "C-KLFix/summary": {
+      "bytes": 468,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/pickcube_experiment_c_klfix_summary.csv",
+      "sha256": "3a7f2792ff74c9ea37dea7187f4e6410db1da579a3617e20a7c16be6f379679f"
+    },
+    "C/evaluation/seed0.json": {
+      "bytes": 4695,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c/evaluations/seed0.json",
+      "sha256": "92dd2281b7b6cff7476d91b6a29ee04a6a389487dcbeec6764900ae54e42b7c6"
+    },
+    "C/evaluation/seed1.json": {
+      "bytes": 4693,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c/evaluations/seed1.json",
+      "sha256": "b6d73927dfd5afdccce1e180fe7bd7c1e0f5d487832321dce1a8ca8639a9388b"
+    },
+    "C/evaluation/seed2.json": {
+      "bytes": 4690,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c/evaluations/seed2.json",
+      "sha256": "bc0b62e64b8eaee48c6291127e72246e815928955151f3d1e31bd1db76f467ef"
+    },
+    "C/seed0/events.out.tfevents.1788634040.Kydio.101224.0": {
+      "bytes": 1802638,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m/events.out.tfevents.1788634040.Kydio.101224.0",
+      "sha256": "675891ada88eb2b8809e48d8b582e44a14b01b62704225708a37bdbf3fb5702f"
+    },
+    "C/seed0/final_ckpt.pt": {
+      "bytes": 11905578,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m/final_ckpt.pt",
+      "sha256": "0211c9e3868cc4f75c3a4ae20c09f2c683c0b97fefab5069e2db3ed124ae5e55"
+    },
+    "C/seed0/final_ckpt.pt.state.pt": {
+      "bytes": 47645184,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m/final_ckpt.pt.state.pt",
+      "sha256": "92cb97f1c7b4b2f8b2bc3024866e25457ba2915f49bbf24b91eca15bef52ea36"
+    },
+    "C/seed0/run_config.json": {
+      "bytes": 7849,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m/run_config.json",
+      "sha256": "caa66a56c461a053cdc970e7e5102aef73242dfc2f7d6f8c8cc2f5b39377a61f"
+    },
+    "C/seed0/training_state.pt": {
+      "bytes": 47645184,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m/training_state.pt",
+      "sha256": "366d46d11f70ce4840ddee0fe22b334bfaf6afa60e5efee880db2e122e91b601"
+    },
+    "C/seed1/events.out.tfevents.1788637013.Kydio.116626.0": {
+      "bytes": 1815117,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m/events.out.tfevents.1788637013.Kydio.116626.0",
+      "sha256": "e27688f4603e11a356dedf366b1a3ab3c96b2da71440eeb4d72f041843bc1b69"
+    },
+    "C/seed1/final_ckpt.pt": {
+      "bytes": 11905578,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m/final_ckpt.pt",
+      "sha256": "20e5e14fafde38111d6cd6abb138af2ca4092eb6328bbf0343a987701023d744"
+    },
+    "C/seed1/final_ckpt.pt.state.pt": {
+      "bytes": 47645312,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m/final_ckpt.pt.state.pt",
+      "sha256": "44d59cb1a8de785411d8fc68a877f4897a3e860d23a600cbc6a1dbb68b756460"
+    },
+    "C/seed1/run_config.json": {
+      "bytes": 7849,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m/run_config.json",
+      "sha256": "54fab1a44addce91fd1f118f60a04a43b4911e5bf9e7f7d5d4d91fa745d70097"
+    },
+    "C/seed1/training_state.pt": {
+      "bytes": 47645312,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m/training_state.pt",
+      "sha256": "bf19c1d16eb01cecfc26ee218c45192d74be5919f2bf8349d79a7cbcf21cf9b4"
+    },
+    "C/seed2/events.out.tfevents.1788639970.Kydio.131925.0": {
+      "bytes": 1838361,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m/events.out.tfevents.1788639970.Kydio.131925.0",
+      "sha256": "d9c303f158a569adc6e6499a895b1bfa86b039b4efa110653509d4e7ce41b90e"
+    },
+    "C/seed2/final_ckpt.pt": {
+      "bytes": 11905578,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m/final_ckpt.pt",
+      "sha256": "c555de123e854ce9ca6230f3eb9aabf79e40e139753bb4fdfb0dfd2dd237cc6c"
+    },
+    "C/seed2/final_ckpt.pt.state.pt": {
+      "bytes": 47645312,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m/final_ckpt.pt.state.pt",
+      "sha256": "f1e8036a0a7dc99cea6faadc529be33f18e36565d18e918ad197fe1e48c3feef"
+    },
+    "C/seed2/run_config.json": {
+      "bytes": 7850,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m/run_config.json",
+      "sha256": "993386d4e9c6045538c66a77b35779a0f38cbe620900976c6715d2bef9d4eb89"
+    },
+    "C/seed2/training_state.pt": {
+      "bytes": 47645312,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m/training_state.pt",
+      "sha256": "b4855d917d74d81f80e3056850c1e786445f6b9fe0fd2afbe58cdfeaa162ba35"
+    },
+    "C/summary": {
+      "bytes": 567,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c/pickcube_experiment_c_summary.csv",
+      "sha256": "6aa8f3dec58832dd762c41571d0e57f377330b89f5da58db45d2a71dddead9e8"
+    }
+  },
+  "evaluation_configs": {
+    "B": [
+      {
+        "capture_video": false,
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb",
+        "observation": {
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "goal_pos": 3,
+            "qpos": 9,
+            "qvel": 9,
+            "tcp_pose": 7
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      },
+      {
+        "capture_video": false,
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb",
+        "observation": {
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "goal_pos": 3,
+            "qpos": 9,
+            "qvel": 9,
+            "tcp_pose": 7
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      },
+      {
+        "capture_video": false,
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb",
+        "observation": {
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "goal_pos": 3,
+            "qpos": 9,
+            "qvel": 9,
+            "tcp_pose": 7
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      }
+    ],
+    "C": [
+      {
+        "capture_video": false,
+        "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb+depth",
+        "observation": {
+          "depth": {
+            "camera": "base_camera",
+            "dtype": "int16",
+            "layout": "NHWC",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "keys": [
+            "rgb",
+            "depth",
+            "state"
+          ],
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "dtype": "float32",
+            "fields": [
+              {
+                "dim": 9,
+                "name": "qpos"
+              },
+              {
+                "dim": 9,
+                "name": "qvel"
+              },
+              {
+                "dim": 7,
+                "name": "tcp_pose"
+              },
+              {
+                "dim": 3,
+                "name": "goal_pos"
+              }
+            ],
+            "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      },
+      {
+        "capture_video": false,
+        "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb+depth",
+        "observation": {
+          "depth": {
+            "camera": "base_camera",
+            "dtype": "int16",
+            "layout": "NHWC",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "keys": [
+            "rgb",
+            "depth",
+            "state"
+          ],
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "dtype": "float32",
+            "fields": [
+              {
+                "dim": 9,
+                "name": "qpos"
+              },
+              {
+                "dim": 9,
+                "name": "qvel"
+              },
+              {
+                "dim": 7,
+                "name": "tcp_pose"
+              },
+              {
+                "dim": 3,
+                "name": "goal_pos"
+              }
+            ],
+            "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      },
+      {
+        "capture_video": false,
+        "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb+depth",
+        "observation": {
+          "depth": {
+            "camera": "base_camera",
+            "dtype": "int16",
+            "layout": "NHWC",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "keys": [
+            "rgb",
+            "depth",
+            "state"
+          ],
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "dtype": "float32",
+            "fields": [
+              {
+                "dim": 9,
+                "name": "qpos"
+              },
+              {
+                "dim": 9,
+                "name": "qvel"
+              },
+              {
+                "dim": 7,
+                "name": "tcp_pose"
+              },
+              {
+                "dim": 3,
+                "name": "goal_pos"
+              }
+            ],
+            "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      }
+    ],
+    "C-KLFix": [
+      {
+        "capture_video": false,
+        "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb+depth",
+        "observation": {
+          "depth": {
+            "camera": "base_camera",
+            "dtype": "int16",
+            "layout": "NHWC",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "keys": [
+            "rgb",
+            "depth",
+            "state"
+          ],
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "dtype": "float32",
+            "fields": [
+              {
+                "dim": 9,
+                "name": "qpos"
+              },
+              {
+                "dim": 9,
+                "name": "qvel"
+              },
+              {
+                "dim": 7,
+                "name": "tcp_pose"
+              },
+              {
+                "dim": 3,
+                "name": "goal_pos"
+              }
+            ],
+            "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      },
+      {
+        "capture_video": false,
+        "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb+depth",
+        "observation": {
+          "depth": {
+            "camera": "base_camera",
+            "dtype": "int16",
+            "layout": "NHWC",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "keys": [
+            "rgb",
+            "depth",
+            "state"
+          ],
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "dtype": "float32",
+            "fields": [
+              {
+                "dim": 9,
+                "name": "qpos"
+              },
+              {
+                "dim": 9,
+                "name": "qvel"
+              },
+              {
+                "dim": 7,
+                "name": "tcp_pose"
+              },
+              {
+                "dim": 3,
+                "name": "goal_pos"
+              }
+            ],
+            "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      },
+      {
+        "capture_video": false,
+        "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "control_mode": "pd_joint_delta_pos",
+        "env_id": "PickCube-v1",
+        "evaluation_seed": 0,
+        "num_eval_envs": 1,
+        "obs_mode": "rgb+depth",
+        "observation": {
+          "depth": {
+            "camera": "base_camera",
+            "dtype": "int16",
+            "layout": "NHWC",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "keys": [
+            "rgb",
+            "depth",
+            "state"
+          ],
+          "rgb": {
+            "camera": "base_camera",
+            "dtype": "uint8",
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "state": {
+            "dim": 28,
+            "dtype": "float32",
+            "fields": [
+              {
+                "dim": 9,
+                "name": "qpos"
+              },
+              {
+                "dim": 9,
+                "name": "qvel"
+              },
+              {
+                "dim": 7,
+                "name": "tcp_pose"
+              },
+              {
+                "dim": 3,
+                "name": "goal_pos"
+              }
+            ],
+            "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+          }
+        },
+        "partial_reset": false,
+        "reconfiguration_freq": 1,
+        "render_mode": "all",
+        "reward_mode": "normalized_dense",
+        "sim_backend": "physx_cuda"
+      }
+    ]
+  },
+  "manifests": {
+    "B": [
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+          "--train",
+          "--seed",
+          "0",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s0_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s0_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 0,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-b-pickcube-rgb-state-v1",
+          "observation": {
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "1ce2618c023cc1c44321d20892229bd29984da551752b9922475ce0eacfff564",
+        "contract_version": "experiment-b-pickcube-rgb-state-v1",
+        "created_unix": 1788540789.649163,
+        "created_utc": "2026-09-04T16:53:09Z",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "schema": "experiment-b-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+          "sha256": "a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": "MANISKILL_REPO",
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        }
+      },
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+          "--train",
+          "--seed",
+          "1",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s1_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 1,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-b-pickcube-rgb-state-v1",
+          "observation": {
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "1ce2618c023cc1c44321d20892229bd29984da551752b9922475ce0eacfff564",
+        "contract_version": "experiment-b-pickcube-rgb-state-v1",
+        "created_unix": 1788548054.5849462,
+        "created_utc": "2026-09-04T18:54:14Z",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "schema": "experiment-b-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+          "sha256": "a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": null,
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        }
+      },
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+          "--train",
+          "--seed",
+          "2",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s2_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_b_pickcube_s2_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 2,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-b-pickcube-rgb-state-v1",
+          "observation": {
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "1ce2618c023cc1c44321d20892229bd29984da551752b9922475ce0eacfff564",
+        "contract_version": "experiment-b-pickcube-rgb-state-v1",
+        "created_unix": 1788550553.4957294,
+        "created_utc": "2026-09-04T19:35:53Z",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "schema": "experiment-b-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+          "sha256": "a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": null,
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        }
+      }
+    ],
+    "C": [
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+          "--train",
+          "--seed",
+          "0",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb+depth",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb+depth",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "resume": false,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s0_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 0,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "config_sha256": "3b9e92d90b2adf0d1cb503410eb9e95ba1d69fdec9d9a7aaa4c96a7db4c34ed5",
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+          "observation": {
+            "depth": {
+              "camera": "base_camera",
+              "dtype": "int16",
+              "layout": "NHWC",
+              "normalization_divisor": 1024.0,
+              "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+              "raw_encoding": "int16 millimeters; raw values are not metres",
+              "shape": [
+                128,
+                128,
+                1
+              ],
+              "units": "millimeters"
+            },
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "depth",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "5f621c45d5202b81dc02cc2382bc627150256f213c13ff0d94839b2ee7fcea40",
+        "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+        "created_unix": 1788634024.597525,
+        "created_utc": "2026-09-05T18:47:04Z",
+        "resume_config_sha256": "a21aba747a6f7729fffe47816929fc762e9b1fa75da3ca2cc8cafa847fd8ee30",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "runtime_observation": {
+          "aligned_resolution": true,
+          "camera": "base_camera",
+          "depth": {
+            "dtype": "int16",
+            "finite_ratio": 1.0,
+            "max": 9436.0,
+            "min": 245.0,
+            "policy_normalization_divisor": 1024.0,
+            "raw_encoding": "int16 millimeters",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "depth_finite_ratio": 1.0,
+          "depth_max": 9436.0,
+          "depth_min": 245.0,
+          "rgb": {
+            "dtype": "uint8",
+            "max": 255.0,
+            "min": 0.0,
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "rgb_max": 255.0,
+          "rgb_min": 0.0,
+          "state": {
+            "dtype": "float32",
+            "max": 2.410665988922119,
+            "min": -2.0186407566070557,
+            "shape": [
+              28
+            ]
+          }
+        },
+        "schema": "experiment-c-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+          "sha256": "0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": "MANISKILL_REPO",
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        },
+        "source_sha256": "a6657b2e05fa2d99a9197b99ff4c03f74fca562bfcc315df7aa9fea9789ccb79"
+      },
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+          "--train",
+          "--seed",
+          "1",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb+depth",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb+depth",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "resume": false,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s1_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 1,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "config_sha256": "9f171d895eda3cbd5ea2537da43a96a0c573b7e7aa5ef664bf59358a7ad69120",
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+          "observation": {
+            "depth": {
+              "camera": "base_camera",
+              "dtype": "int16",
+              "layout": "NHWC",
+              "normalization_divisor": 1024.0,
+              "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+              "raw_encoding": "int16 millimeters; raw values are not metres",
+              "shape": [
+                128,
+                128,
+                1
+              ],
+              "units": "millimeters"
+            },
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "depth",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "5f621c45d5202b81dc02cc2382bc627150256f213c13ff0d94839b2ee7fcea40",
+        "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+        "created_unix": 1788636997.6779735,
+        "created_utc": "2026-09-05T19:36:37Z",
+        "resume_config_sha256": "a7462e58562d701927e3c8b9c159162bd7c9ba1e809e25a17ab6764c63079158",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "runtime_observation": {
+          "aligned_resolution": true,
+          "camera": "base_camera",
+          "depth": {
+            "dtype": "int16",
+            "finite_ratio": 1.0,
+            "max": 9436.0,
+            "min": 249.0,
+            "policy_normalization_divisor": 1024.0,
+            "raw_encoding": "int16 millimeters",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "depth_finite_ratio": 1.0,
+          "depth_max": 9436.0,
+          "depth_min": 249.0,
+          "rgb": {
+            "dtype": "uint8",
+            "max": 255.0,
+            "min": 0.0,
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "rgb_max": 255.0,
+          "rgb_min": 0.0,
+          "state": {
+            "dtype": "float32",
+            "max": 2.428460121154785,
+            "min": -2.017662286758423,
+            "shape": [
+              28
+            ]
+          }
+        },
+        "schema": "experiment-c-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+          "sha256": "0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": "MANISKILL_REPO",
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        },
+        "source_sha256": "a6657b2e05fa2d99a9197b99ff4c03f74fca562bfcc315df7aa9fea9789ccb79"
+      },
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+          "--train",
+          "--seed",
+          "2",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb+depth",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb+depth",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "resume": false,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_pickcube_s2_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 2,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "config_sha256": "82d56706b3393f0e7f330df245a78405dbae102947e83de75fa08dcddff531da",
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+          "observation": {
+            "depth": {
+              "camera": "base_camera",
+              "dtype": "int16",
+              "layout": "NHWC",
+              "normalization_divisor": 1024.0,
+              "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+              "raw_encoding": "int16 millimeters; raw values are not metres",
+              "shape": [
+                128,
+                128,
+                1
+              ],
+              "units": "millimeters"
+            },
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "depth",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "5f621c45d5202b81dc02cc2382bc627150256f213c13ff0d94839b2ee7fcea40",
+        "contract_version": "experiment-c-pickcube-rgbd-state-v1",
+        "created_unix": 1788639953.4242284,
+        "created_utc": "2026-09-05T20:25:53Z",
+        "resume_config_sha256": "49f424bd2d740a3878e9541aef3d66f7beb89dc3d83c12e4c90f1a6b3319dd7e",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "runtime_observation": {
+          "aligned_resolution": true,
+          "camera": "base_camera",
+          "depth": {
+            "dtype": "int16",
+            "finite_ratio": 1.0,
+            "max": 9436.0,
+            "min": 251.0,
+            "policy_normalization_divisor": 1024.0,
+            "raw_encoding": "int16 millimeters",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "depth_finite_ratio": 1.0,
+          "depth_max": 9436.0,
+          "depth_min": 251.0,
+          "rgb": {
+            "dtype": "uint8",
+            "max": 255.0,
+            "min": 0.0,
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "rgb_max": 255.0,
+          "rgb_min": 0.0,
+          "state": {
+            "dtype": "float32",
+            "max": 2.4237844944000244,
+            "min": -2.034364700317383,
+            "shape": [
+              28
+            ]
+          }
+        },
+        "schema": "experiment-c-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+          "sha256": "0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": "MANISKILL_REPO",
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        },
+        "source_sha256": "a6657b2e05fa2d99a9197b99ff4c03f74fca562bfcc315df7aa9fea9789ccb79"
+      }
+    ],
+    "C-KLFix": [
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+          "--train",
+          "--seed",
+          "0",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb+depth",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb+depth",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "resume": false,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 0,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "config_sha256": "4dc4da1ee981d6122748b58d36d8c7cf80473e5323334df09e3d39f1b328d540",
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "algorithm": {
+            "diagnostics_schema": "experiment-c-klfix-kl-diagnostics-v1",
+            "name": "ppo-target-kl-pre-step",
+            "target_kl_check_phase": "pre_optimizer_step",
+            "target_kl_violation_action": "skip_minibatch_and_stop",
+            "update_count": "real_optimizer_step"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+          "observation": {
+            "depth": {
+              "camera": "base_camera",
+              "dtype": "int16",
+              "layout": "NHWC",
+              "normalization_divisor": 1024.0,
+              "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+              "raw_encoding": "int16 millimeters; raw values are not metres",
+              "shape": [
+                128,
+                128,
+                1
+              ],
+              "units": "millimeters"
+            },
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "depth",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "created_unix": 1788846408.6144488,
+        "created_utc": "2026-09-08T05:46:48Z",
+        "resume_config_sha256": "6d422bec14897ba7eda8002c9d4f5351729d66da6bd363466a104abcd6f027d8",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "runtime_observation": {
+          "aligned_resolution": true,
+          "camera": "base_camera",
+          "depth": {
+            "dtype": "int16",
+            "finite_ratio": 1.0,
+            "max": 9436.0,
+            "min": 245.0,
+            "policy_normalization_divisor": 1024.0,
+            "raw_encoding": "int16 millimeters",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "depth_finite_ratio": 1.0,
+          "depth_max": 9436.0,
+          "depth_min": 245.0,
+          "rgb": {
+            "dtype": "uint8",
+            "max": 255.0,
+            "min": 0.0,
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "rgb_max": 255.0,
+          "rgb_min": 0.0,
+          "state": {
+            "dtype": "float32",
+            "max": 2.410665988922119,
+            "min": -2.0186407566070557,
+            "shape": [
+              28
+            ]
+          }
+        },
+        "schema": "experiment-c-klfix-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+          "sha256": "5546dc0b47b510758b1122cdf269942fa53d547f11d0e3b8b683a47812fb4cce"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": null,
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        },
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      },
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+          "--train",
+          "--seed",
+          "1",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb+depth",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb+depth",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "resume": false,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 1,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "config_sha256": "3e2839a7143e3dcfa59f7042a0e42797bc6fbc12045e04f68c6b7224d834bddc",
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "algorithm": {
+            "diagnostics_schema": "experiment-c-klfix-kl-diagnostics-v1",
+            "name": "ppo-target-kl-pre-step",
+            "target_kl_check_phase": "pre_optimizer_step",
+            "target_kl_violation_action": "skip_minibatch_and_stop",
+            "update_count": "real_optimizer_step"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+          "observation": {
+            "depth": {
+              "camera": "base_camera",
+              "dtype": "int16",
+              "layout": "NHWC",
+              "normalization_divisor": 1024.0,
+              "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+              "raw_encoding": "int16 millimeters; raw values are not metres",
+              "shape": [
+                128,
+                128,
+                1
+              ],
+              "units": "millimeters"
+            },
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "depth",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "created_unix": 1788849021.735174,
+        "created_utc": "2026-09-08T06:30:21Z",
+        "resume_config_sha256": "18cc4b1b067c7e99bbba0229bb264dd02138f94beb3783b15b092c7cfb07fbc4",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "runtime_observation": {
+          "aligned_resolution": true,
+          "camera": "base_camera",
+          "depth": {
+            "dtype": "int16",
+            "finite_ratio": 1.0,
+            "max": 9436.0,
+            "min": 249.0,
+            "policy_normalization_divisor": 1024.0,
+            "raw_encoding": "int16 millimeters",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "depth_finite_ratio": 1.0,
+          "depth_max": 9436.0,
+          "depth_min": 249.0,
+          "rgb": {
+            "dtype": "uint8",
+            "max": 255.0,
+            "min": 0.0,
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "rgb_max": 255.0,
+          "rgb_min": 0.0,
+          "state": {
+            "dtype": "float32",
+            "max": 2.428460121154785,
+            "min": -2.017662286758423,
+            "shape": [
+              28
+            ]
+          }
+        },
+        "schema": "experiment-c-klfix-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+          "sha256": "5546dc0b47b510758b1122cdf269942fa53d547f11d0e3b8b683a47812fb4cce"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": null,
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        },
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      },
+      {
+        "command": [
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+          "--train",
+          "--seed",
+          "2",
+          "--env-id",
+          "PickCube-v1",
+          "--obs-mode",
+          "rgb+depth",
+          "--render-mode",
+          "all",
+          "--sim-backend",
+          "physx_cuda",
+          "--reward-mode",
+          "normalized_dense",
+          "--control-mode",
+          "pd_joint_delta_pos",
+          "--num-envs",
+          "1024",
+          "--num-minibatches",
+          "32",
+          "--minibatch-size",
+          "1600",
+          "--num-steps",
+          "50",
+          "--total-timesteps",
+          "10000000",
+          "--update-epochs",
+          "8",
+          "--eval-freq",
+          "25",
+          "--num-eval-envs",
+          "8",
+          "--num-eval-steps",
+          "50",
+          "--no-eval-partial-reset",
+          "--eval-reconfiguration-freq",
+          "1",
+          "--capture-video",
+          "--cuda",
+          "--run-dir",
+          "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m"
+        ],
+        "config": {
+          "actual_timesteps": 9984000,
+          "adam_eps": 1e-05,
+          "anneal_lr": false,
+          "batch_size": 51200,
+          "capacity": {
+            "actual_timesteps": 9984000,
+            "minibatch_size": 1600,
+            "num_envs": 1024,
+            "num_iterations": 195,
+            "num_minibatches": 32,
+            "requested_total_timesteps": 10000000
+          },
+          "capture_video": true,
+          "checkpoint": null,
+          "clip_coef": 0.2,
+          "clip_vloss": false,
+          "control_mode": "pd_joint_delta_pos",
+          "cuda": true,
+          "ent_coef": 0.0,
+          "env_id": "PickCube-v1",
+          "eval_freq": 25,
+          "eval_partial_reset": false,
+          "eval_reconfiguration_freq": 1,
+          "finite_horizon_gae": false,
+          "gae_lambda": 0.9,
+          "gamma": 0.8,
+          "learning_rate": 0.0003,
+          "max_grad_norm": 0.5,
+          "minibatch_size": 1600,
+          "mode": "train",
+          "norm_adv": true,
+          "num_envs": 1024,
+          "num_eval_envs": 8,
+          "num_eval_steps": 50,
+          "num_iterations": 195,
+          "num_minibatches": 32,
+          "num_steps": 50,
+          "obs_mode": "rgb+depth",
+          "partial_reset": true,
+          "reconfiguration_freq": null,
+          "render_mode": "all",
+          "requested_total_timesteps": 10000000,
+          "resume": false,
+          "reward_mode": "normalized_dense",
+          "reward_scale": 1.0,
+          "run_dir": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m",
+          "save_model": true,
+          "save_train_video_freq": null,
+          "seed": 2,
+          "sim_backend": "physx_cuda",
+          "target_kl": 0.1,
+          "torch_deterministic": true,
+          "track": false,
+          "update_epochs": 8,
+          "vf_coef": 0.5
+        },
+        "config_sha256": "82129a30b0e4d4e11fb92e202616a0cffc4324445bda36de461a3289735b89dd",
+        "contract": {
+          "action": {
+            "control_mode": "pd_joint_delta_pos",
+            "space": "continuous_box"
+          },
+          "algorithm": {
+            "diagnostics_schema": "experiment-c-klfix-kl-diagnostics-v1",
+            "name": "ppo-target-kl-pre-step",
+            "target_kl_check_phase": "pre_optimizer_step",
+            "target_kl_violation_action": "skip_minibatch_and_stop",
+            "update_count": "real_optimizer_step"
+          },
+          "capacity_map": {
+            "1024": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 1024,
+              "num_iterations": 195,
+              "num_minibatches": 32,
+              "requested_total_timesteps": 10000000
+            },
+            "256": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 256,
+              "num_iterations": 780,
+              "num_minibatches": 8,
+              "requested_total_timesteps": 9984000
+            },
+            "512": {
+              "actual_timesteps": 9984000,
+              "minibatch_size": 1600,
+              "num_envs": 512,
+              "num_iterations": 390,
+              "num_minibatches": 16,
+              "requested_total_timesteps": 10000000
+            }
+          },
+          "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+          "observation": {
+            "depth": {
+              "camera": "base_camera",
+              "dtype": "int16",
+              "layout": "NHWC",
+              "normalization_divisor": 1024.0,
+              "policy_normalization": "depth.float()/1024.0 only inside NatureCNN.forward",
+              "raw_encoding": "int16 millimeters; raw values are not metres",
+              "shape": [
+                128,
+                128,
+                1
+              ],
+              "units": "millimeters"
+            },
+            "excluded_state_fields": [
+              "is_grasped",
+              "obj_pose",
+              "tcp_to_obj_pos",
+              "obj_to_goal_pos"
+            ],
+            "keys": [
+              "rgb",
+              "depth",
+              "state"
+            ],
+            "rgb": {
+              "camera": "base_camera",
+              "dtype": "uint8",
+              "layout": "NHWC",
+              "shape": [
+                128,
+                128,
+                3
+              ]
+            },
+            "state": {
+              "dim": 28,
+              "dtype": "float32",
+              "fields": [
+                {
+                  "dim": 9,
+                  "name": "qpos"
+                },
+                {
+                  "dim": 9,
+                  "name": "qvel"
+                },
+                {
+                  "dim": 7,
+                  "name": "tcp_pose"
+                },
+                {
+                  "dim": 3,
+                  "name": "goal_pos"
+                }
+              ],
+              "source_order": "qpos9,qvel9,tcp_pose7,goal_pos3"
+            }
+          }
+        },
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "contract_version": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "created_unix": 1788851529.7758362,
+        "created_utc": "2026-09-08T07:12:09Z",
+        "resume_config_sha256": "fc34ddec32e0874183f7c01750bf1d96bb5c77715c27ec2b8fb42a24c94409a0",
+        "runtime": {
+          "cuda_available": true,
+          "cuda_version": "13.0",
+          "platform": "Linux-7.0.0-31-generic-x86_64-with-glibc2.39",
+          "python": "3.11.15 | packaged by conda-forge | (main, Jun 11 2026, 03:34:02) [GCC 14.3.0]",
+          "torch": "2.13.0+cu130"
+        },
+        "runtime_observation": {
+          "aligned_resolution": true,
+          "camera": "base_camera",
+          "depth": {
+            "dtype": "int16",
+            "finite_ratio": 1.0,
+            "max": 9436.0,
+            "min": 251.0,
+            "policy_normalization_divisor": 1024.0,
+            "raw_encoding": "int16 millimeters",
+            "shape": [
+              128,
+              128,
+              1
+            ]
+          },
+          "depth_finite_ratio": 1.0,
+          "depth_max": 9436.0,
+          "depth_min": 251.0,
+          "rgb": {
+            "dtype": "uint8",
+            "max": 255.0,
+            "min": 0.0,
+            "shape": [
+              128,
+              128,
+              3
+            ]
+          },
+          "rgb_max": 255.0,
+          "rgb_min": 0.0,
+          "state": {
+            "dtype": "float32",
+            "max": 2.4237844944000244,
+            "min": -2.034364700317383,
+            "shape": [
+              28
+            ]
+          }
+        },
+        "schema": "experiment-c-klfix-run-manifest-v1",
+        "script": {
+          "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+          "sha256": "5546dc0b47b510758b1122cdf269942fa53d547f11d0e3b8b683a47812fb4cce"
+        },
+        "source": {
+          "files": {
+            "examples/baselines/ppo/ppo.py": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+            "mani_skill/agents/base_agent.py": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+            "mani_skill/envs/sapien_env.py": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+            "mani_skill/envs/tasks/tabletop/pick_cube.py": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+            "mani_skill/utils/common.py": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387"
+          },
+          "inserted_sys_path_index": 0,
+          "ppo_source_sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+          "resolved_mani_skill_file": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/__init__.py",
+          "resolved_mani_skill_package": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill",
+          "resolved_source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "source_env_var": null,
+          "source_root": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main",
+          "verification": "resolved_path_and_file_hashes_verified"
+        },
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      }
+    ]
+  },
+  "outputs": {
+    "artifact_manifest": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/artifact_manifest.json",
+    "comparison_csv": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/b_c_c_klfix_comparison.csv",
+    "comparison_json": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/b_c_c_klfix_comparison.json",
+    "kl_summary_csv": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/kl_summary.csv",
+    "kl_summary_json": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/results/experiment_c_klfix/kl_summary.json"
+  },
+  "schema": "experiment-c-klfix-analysis-v1",
+  "scripts": {
+    "B_evaluator": {
+      "bytes": 33675,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/evaluate_experiment_b.py",
+      "sha256": "96c90d5c58569f5bee78354afeb10e246fa24c7b1212871cc091a383096ae393"
+    },
+    "B_summarizer": {
+      "bytes": 12703,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/summarize_experiment_b.py",
+      "sha256": "755a603d7ad88e15ee88e2d19989ca61ef69ad815e9f3ce21fedc87e835adb07"
+    },
+    "B_trainer": {
+      "bytes": 78130,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_b.py",
+      "sha256": "a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd"
+    },
+    "C_KLFix_evaluator": {
+      "bytes": 36712,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/evaluate_experiment_c_klfix.py",
+      "sha256": "72996e265d009924b51175235e5f96b220f1b83a0dcda6672bc36647ccfe6c64"
+    },
+    "C_KLFix_summarizer": {
+      "bytes": 16415,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/summarize_experiment_c_klfix.py",
+      "sha256": "cbee8a7b65d36e9494ad0ffe0b140ef384b4f7adec41a931827acb984ffaaff9"
+    },
+    "C_KLFix_trainer": {
+      "bytes": 117462,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py",
+      "sha256": "5546dc0b47b510758b1122cdf269942fa53d547f11d0e3b8b683a47812fb4cce"
+    },
+    "C_evaluator": {
+      "bytes": 36554,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/evaluate_experiment_c.py",
+      "sha256": "d57ee93c508b2993522bf6af2d3b4f55a25ac08c5cf3fdb23a812fc662b8fbd8"
+    },
+    "C_summarizer": {
+      "bytes": 16164,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/summarize_experiment_c.py",
+      "sha256": "3b40e895efc6cda8029efae519d06c9415664a256abbadc2d5792ed872865b2e"
+    },
+    "C_trainer": {
+      "bytes": 107130,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py",
+      "sha256": "0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87"
+    },
+    "analyzer": {
+      "bytes": 54575,
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/analyze_experiment_c_klfix.py",
+      "sha256": "ca8bf34bcedcf020a384369dc6841a78ab417ff2637831b47ea82f2e07d503f8"
+    }
+  },
+  "sidecars": {
+    "C-KLFix/seed0": {
+      "final_checkpoint": {
+        "bytes": 11905578,
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/final_ckpt.pt",
+        "sha256": "00bd56560d24f3255f717b032bc32e2f59f987f1a76ae6b7a1d119c6a499a0a0"
+      },
+      "final_sidecar": {
+        "bytes": 47645568,
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/final_ckpt.pt.state.pt",
+        "schema": "experiment-c-klfix-training-state-v1",
+        "sha256": "ec532f7717bed24aaaad0ebfe2b5646b10279d276853ce164a99d50c87c46551",
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      },
+      "training_state": {
+        "bytes": 47645568,
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s0_1024envs_10m/training_state.pt",
+        "schema": "experiment-c-klfix-training-state-v1",
+        "sha256": "625827080ec85e5931977d4501ea2c0c1e6c32a160b4485516f3a49d4b615e91",
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      }
+    },
+    "C-KLFix/seed1": {
+      "final_checkpoint": {
+        "bytes": 11905578,
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/final_ckpt.pt",
+        "sha256": "70d2c1da4f59dddbbb3a1fc9997bd3e26cf7ad5eb7b3543887f510f552bc347b"
+      },
+      "final_sidecar": {
+        "bytes": 47645568,
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/final_ckpt.pt.state.pt",
+        "schema": "experiment-c-klfix-training-state-v1",
+        "sha256": "d3f4d55404575985709bd6a7a683d56a0b41fa150f8777a2b244023187e13b80",
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      },
+      "training_state": {
+        "bytes": 47645568,
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s1_1024envs_10m/training_state.pt",
+        "schema": "experiment-c-klfix-training-state-v1",
+        "sha256": "10940e524c5215bdfebaaaa423a71d97dfd3006013a0eab93ec175bac20ca1fd",
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      }
+    },
+    "C-KLFix/seed2": {
+      "final_checkpoint": {
+        "bytes": 11905578,
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/final_ckpt.pt",
+        "sha256": "661c36061f251168b191e8a97f96d12c15d2b2600a49b48bc4a011e131af2645"
+      },
+      "final_sidecar": {
+        "bytes": 47645632,
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/final_ckpt.pt.state.pt",
+        "schema": "experiment-c-klfix-training-state-v1",
+        "sha256": "8365085062a199a7ebb3579fbaba417c10c0a6d9a75cfa0ba2c9c6fa3e4f3ede",
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      },
+      "training_state": {
+        "bytes": 47645632,
+        "contract_sha256": "19fecff925447f982138123299a1f060baa62ed7d6e1aebb96a67bd932a33ca9",
+        "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/runs/experiment_c_klfix_pickcube_s2_1024envs_10m/training_state.pt",
+        "schema": "experiment-c-klfix-training-state-v1",
+        "sha256": "e47ef225670464b34586541a00f8764f9c7d3552c07c7989026f612c0597e494",
+        "source_sha256": "b25256f04cd21673cf595e38cde2ad853907b0397c579e54da0ae972cd6a0887"
+      }
+    }
+  },
+  "source_files": {
+    "examples/baselines/ppo/ppo.py": {
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/examples/baselines/ppo/ppo.py",
+      "sha256": "3fa4818861d428480244aae889bc679b2c8e89b59d6289014003c266a84dbab0",
+      "variants": [
+        "B",
+        "C",
+        "C-KLFix"
+      ]
+    },
+    "mani_skill/agents/base_agent.py": {
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/agents/base_agent.py",
+      "sha256": "1f5696f20a6bf4a10f4309315794b4a70bd418c9cc339e9aad118104d0f662ec",
+      "variants": [
+        "B",
+        "C",
+        "C-KLFix"
+      ]
+    },
+    "mani_skill/envs/sapien_env.py": {
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/envs/sapien_env.py",
+      "sha256": "bb9ab4983182a1c6d96c6bfe8bd7af5a2c5abe5b4fd4a8457c41cbb7e55b0017",
+      "variants": [
+        "B",
+        "C",
+        "C-KLFix"
+      ]
+    },
+    "mani_skill/envs/tasks/tabletop/pick_cube.py": {
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/envs/tasks/tabletop/pick_cube.py",
+      "sha256": "53bfed0229cd4de2c7e363e7f3c531d5c5c84803c28e1345a2aea1a4972f3168",
+      "variants": [
+        "B",
+        "C",
+        "C-KLFix"
+      ]
+    },
+    "mani_skill/utils/common.py": {
+      "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/source_code/ManiSkill-main/mani_skill/utils/common.py",
+      "sha256": "214672cc1ae2a9bb5302bde21b212450539d8cb3a9ec64f34e8f1e3f78256387",
+      "variants": [
+        "B",
+        "C",
+        "C-KLFix"
+      ]
+    }
+  }
+}

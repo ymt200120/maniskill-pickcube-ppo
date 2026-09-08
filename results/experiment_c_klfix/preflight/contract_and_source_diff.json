@@ -1,0 +1,225 @@
+{
+  "baseline": {
+    "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c.py"
+  },
+  "candidate": {
+    "path": "/home/ymt200120/Documents/ManiSkill_Intro/maniskill-pickcube-summer/scripts/ppo_experiment_c_klfix.py"
+  },
+  "contract_comparison": {
+    "allowed_differences": [
+      {
+        "baseline": "experiment-c-pickcube-rgbd-state-v1",
+        "candidate": "experiment-c-klfix-pickcube-rgbd-state-v1",
+        "path": "contract_version"
+      },
+      {
+        "candidate": {
+          "diagnostics_schema": "experiment-c-klfix-kl-diagnostics-v1",
+          "name": "ppo-target-kl-pre-step",
+          "target_kl_check_phase": "pre_optimizer_step",
+          "target_kl_violation_action": "skip_minibatch_and_stop",
+          "update_count": "real_optimizer_step"
+        },
+        "path": "algorithm"
+      }
+    ],
+    "status": "pass",
+    "unexpected_differences": {
+      "algorithm": [],
+      "capacity_map": [],
+      "contract": [],
+      "protocol_defaults": [],
+      "source_file_hashes": []
+    }
+  },
+  "diagnostics_wiring": {
+    "append_calls": [
+      2755
+    ],
+    "errors": [],
+    "iteration_loop": {
+      "end_lineno": 2758,
+      "lineno": 2667
+    },
+    "nested_append_calls": [
+      2755
+    ],
+    "post_loop_validate_calls": [
+      2767
+    ],
+    "status": "pass",
+    "validate_calls": [
+      2649,
+      2767
+    ]
+  },
+  "errors": [],
+  "kl_order": {
+    "break_lines": [
+      2334,
+      2314
+    ],
+    "comparison_lines": [
+      2293
+    ],
+    "errors": [],
+    "optimizer_operation_lines": {
+      "backward": [
+        2318
+      ],
+      "clip_grad_norm_": [
+        2319
+      ],
+      "step": [
+        2320
+      ],
+      "zero_grad": [
+        2317
+      ]
+    },
+    "status": "pass",
+    "update_increment_lines": [
+      2321
+    ]
+  },
+  "schema": "experiment-c-klfix-preflight-v1",
+  "source_hashes": {
+    "B": {
+      "actual": "a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd",
+      "expected": "a9aecd67935737c9a5de8eceb27f5c6cce86e30552e4704e134db939114f10bd",
+      "match": true
+    },
+    "C": {
+      "actual": "0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87",
+      "expected": "0362643587b41b9fba5d85bdc4e7f18e854c872a5a16720d60e1149d9f52fc87",
+      "match": true
+    },
+    "candidate": {
+      "actual": "5546dc0b47b510758b1122cdf269942fa53d547f11d0e3b8b683a47812fb4cce"
+    }
+  },
+  "status": "pass",
+  "structured_source_diff": {
+    "allowlisted_added_symbols": [
+      "ALGORITHM_CONTRACT",
+      "KL_DIAGNOSTICS_FILENAME",
+      "KL_DIAGNOSTICS_SCHEMA",
+      "KL_FIX_ALGORITHM",
+      "KL_ORDERING_CONTRACT",
+      "_diagnostic_float",
+      "_kl_diagnostics_path",
+      "_read_kl_diagnostics",
+      "_terminal_loss_metrics",
+      "append_kl_diagnostic",
+      "build_kl_diagnostic",
+      "validate_kl_diagnostics"
+    ],
+    "allowlisted_changed_symbols": [
+      "CONTRACT_VERSION",
+      "FINAL_CHECKPOINT_FILENAME",
+      "LATEST_CHECKPOINT_FILENAME",
+      "PROTOCOL_CONTRACT",
+      "TRAINING_STATE_FILENAME",
+      "TRAINING_STATE_SCHEMA",
+      "_candidate_state_paths",
+      "_default_run_dir",
+      "_manifest_path",
+      "_namespace_to_config",
+      "_paired_state_path",
+      "_ppo_update",
+      "_training_state_path",
+      "build_parser",
+      "build_run_metadata",
+      "build_training_state",
+      "create_formal_run",
+      "main",
+      "parse_args",
+      "preflight_formal_run",
+      "preflight_resume_run",
+      "run_smoke",
+      "run_training",
+      "validate_experiment_config",
+      "validate_training_state"
+    ],
+    "changed_symbols": [
+      {
+        "kind": "added",
+        "symbol": "ALGORITHM_CONTRACT"
+      },
+      {
+        "kind": "changed",
+        "symbol": "CONTRACT_VERSION"
+      },
+      {
+        "kind": "added",
+        "symbol": "KL_DIAGNOSTICS_FILENAME"
+      },
+      {
+        "kind": "added",
+        "symbol": "KL_DIAGNOSTICS_SCHEMA"
+      },
+      {
+        "kind": "changed",
+        "symbol": "PROTOCOL_CONTRACT"
+      },
+      {
+        "kind": "changed",
+        "symbol": "TRAINING_STATE_SCHEMA"
+      },
+      {
+        "kind": "changed",
+        "symbol": "_default_run_dir"
+      },
+      {
+        "kind": "added",
+        "symbol": "_diagnostic_float"
+      },
+      {
+        "kind": "added",
+        "symbol": "_kl_diagnostics_path"
+      },
+      {
+        "kind": "changed",
+        "symbol": "_ppo_update"
+      },
+      {
+        "kind": "added",
+        "symbol": "_read_kl_diagnostics"
+      },
+      {
+        "kind": "added",
+        "symbol": "_terminal_loss_metrics"
+      },
+      {
+        "kind": "added",
+        "symbol": "append_kl_diagnostic"
+      },
+      {
+        "kind": "added",
+        "symbol": "build_kl_diagnostic"
+      },
+      {
+        "kind": "changed",
+        "symbol": "build_parser"
+      },
+      {
+        "kind": "changed",
+        "symbol": "build_run_metadata"
+      },
+      {
+        "kind": "changed",
+        "symbol": "preflight_resume_run"
+      },
+      {
+        "kind": "changed",
+        "symbol": "run_training"
+      },
+      {
+        "kind": "added",
+        "symbol": "validate_kl_diagnostics"
+      }
+    ],
+    "status": "pass",
+    "unexpected_changes": []
+  }
+}

@@ -107,6 +107,10 @@ report is retained as [`report/experiment_a_baseline_report.md`](report/experime
 the new synthesis is [`report/report.md`](report/report.md), and the focused
 comparison note is [`notes/08_abc_comparison.md`](notes/08_abc_comparison.md).
 
+**Post-freeze follow-up:** [`notes/10_experiment_c_klfix.md`](notes/10_experiment_c_klfix.md)
+records the completed C-KLFix study and its independent
+[`technical acceptance`](results/experiment_c_klfix/EXPERIMENT_C_KLFIX_ACCEPTANCE.md).
+
 ## Observation boundary
 
 Experiment A receives the simulator's 42D state, including `is_grasped`,
